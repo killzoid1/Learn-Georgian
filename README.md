@@ -21,7 +21,7 @@ https://killzoid1.github.io/Learn-Georgian/
 
 ## Файлы
 
-- `georgian_alphabet_games.html` — сам тренажёр
+- `index.html` — сам тренажёр
 - `dict_words.js` — словарь, который подключает страница
 - `dictionary_top_words.json` — тот же словарь на 555 слов в JSON
 - `audio/letters/` — 33 MP3 с названиями букв
@@ -30,6 +30,6 @@ https://killzoid1.github.io/Learn-Georgian/
 
 ## Как запустить
 
-Просто открой `georgian_alphabet_games.html` в браузере, не отделяя его от папки `audio` и `dict_words.js`.
+Просто открой `index.html` в браузере, не отделяя его от папки `audio` и `dict_words.js`.
 
-Если захочется поднять на GitHub Pages, достаточно переименовать `georgian_alphabet_games.html` в `index.html` (или открывать его по прямому пути).
+Если захочется поднять на GitHub Pages, достаточно переименовать `index.html` в `index.html` (или открывать его по прямому пути).
