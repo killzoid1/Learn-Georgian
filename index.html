@@ -2,8 +2,22 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8f5" id="themeColorMeta" />
   <title>ქართული — Игры и озвучка грузинского алфавита</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ka_games_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          var meta = document.getElementById('themeColorMeta');
+          if (meta) meta.setAttribute('content', '#12100e');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="dict_words.js"></script>
@@ -112,10 +126,125 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    button, a, select, input {
+      touch-action: manipulation;
+    }
+    .app-shell {
+      padding-bottom: max(5rem, calc(env(safe-area-inset-bottom) + 4rem));
+    }
+    .safe-popover {
+      max-width: min(340px, calc(100vw - 24px));
+    }
+
+    /* ==================== NIGHT MODE ==================== */
+    html.dark {
+      color-scheme: dark;
+      --bg: #12100e;
+      --card: #1c1917;
+      --surface: #26221f;
+      --ink: #f5f0ea;
+      --muted: #a89f96;
+      --border: #332d28;
+      --accent: #e05a4d;
+      --accent-soft: #2e1815;
+      --vowel-bg: #142238;
+      --vowel-fg: #93c5fd;
+      --vowel-bd: #1e3a5f;
+      --easy-bg: #12261c;
+      --easy-fg: #86efac;
+      --easy-bd: #1d4430;
+      --pair-bg: #2c1d13;
+      --pair-fg: #fdba74;
+      --pair-bd: #573118;
+      --unique-bg: #211834;
+      --unique-fg: #c4b5fd;
+      --unique-bd: #3b2a63;
+    }
+    html.dark body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    html.dark .bg-white { background-color: var(--card) !important; }
+    html.dark .bg-\[\#faf8f5\], html.dark .bg-\[\#faf7f2\] { background-color: #161412 !important; }
+    html.dark .bg-\[\#f5f1ec\], html.dark .bg-\[\#f5f2ee\], html.dark .bg-\[\#f0eae2\] { background-color: var(--surface) !important; }
+    html.dark .bg-\[\#ebe4dc\], html.dark .hover\:bg-\[\#ebe4dc\]:hover, html.dark .hover\:bg-\[\#f3eee8\]:hover, html.dark .hover\:bg-\[\#f0eae2\]:hover { background-color: #302b27 !important; }
+    html.dark .hover\:bg-white:hover { background-color: #24201d !important; }
+    html.dark .bg-\[\#fffaf4\] { background-color: #221b16 !important; }
+    html.dark .bg-\[\#fff4ed\] { background-color: #2c1d13 !important; }
+    html.dark .hover\:bg-\[\#ffeadc\]:hover { background-color: #3a2417 !important; }
+    html.dark .bg-\[\#fdf0ee\] { background-color: #301916 !important; }
+    html.dark .hover\:bg-\[\#fae2df\]:hover { background-color: #3e201c !important; }
+    html.dark .bg-\[\#1f1b18\] { background-color: #f0e8df !important; color: #161311 !important; }
+    html.dark .hover\:bg-\[\#38312c\]:hover { background-color: #e2d6c8 !important; }
+    html.dark .border-\[\#e8e1d9\], html.dark .border-\[\#eee7de\], html.dark .border-\[\#f0eae2\], html.dark .border-\[\#ece6df\] { border-color: var(--border) !important; }
+    html.dark .border-\[\#dcd4ca\], html.dark .border-\[\#dfd6cc\], html.dark .border-\[\#e0d8cf\], html.dark .border-\[\#d6ccc2\], html.dark .border-\[\#cfc6bc\] { border-color: #423a33 !important; }
+    html.dark .border-\[\#f2dfc8\], html.dark .border-\[\#fed7aa\] { border-color: #573118 !important; }
+    html.dark .border-\[\#f5d0cb\] { border-color: #5e2a24 !important; }
+    html.dark .text-\[\#1f1b18\], html.dark .text-\[\#3a332e\] { color: #f5f0ea !important; }
+    html.dark .text-\[\#4f463f\], html.dark .text-\[\#5c4b40\] { color: #d6cdc3 !important; }
+    html.dark .text-\[\#6b6158\], html.dark .text-\[\#7a6f65\], html.dark .text-\[\#8a7e73\], html.dark .text-\[\#a3978c\] { color: var(--muted) !important; }
+    html.dark .text-\[\#c7bdb3\] { color: #635a52 !important; }
+    html.dark .text-\[\#7c2d12\], html.dark .text-\[\#c2410c\] { color: #fdba74 !important; }
+    html.dark .text-\[\#b83227\] { color: #f08074 !important; }
+    html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark .text-blue-700 { color: #93c5fd !important; }
+    html.dark .text-\[\#d6ccc2\] { color: #4a423b !important; }
+    html.dark .bg-emerald-50 { background-color: #102a1d !important; color: #a7f3d0 !important; }
+    html.dark .border-emerald-200 { border-color: #1e4d35 !important; }
+    html.dark .text-emerald-800 { color: #a7f3d0 !important; }
+    html.dark .bg-red-50 { background-color: #2f1412 !important; color: #fecaca !important; }
+    html.dark .border-red-200 { border-color: #5c2420 !important; }
+    html.dark .text-red-800 { color: #fecaca !important; }
+    html.dark .tab-active {
+      background: #f0e8df;
+      color: #161311;
+    }
+    html.dark .tab-idle {
+      background: var(--card);
+      color: #d6cdc3;
+      border-color: var(--border);
+    }
+    html.dark .tab-idle:hover {
+      background: var(--surface);
+    }
+    html.dark .ka-word-chip {
+      background: var(--surface);
+      border-color: #423a33;
+      color: var(--ink);
+    }
+    html.dark .ka-word-chip:hover {
+      border-color: #e05a4d;
+      background: #301916;
+    }
+    html.dark .letter-col:hover {
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+    }
+    html.dark .letter-col.selected {
+      box-shadow: 0 0 0 2.5px #e05a4d, 0 10px 22px -12px rgba(224, 90, 77, 0.45);
+    }
+    html.dark input[type="text"], html.dark input[type="search"], html.dark select {
+      background-color: #161412 !important;
+      color: var(--ink) !important;
+      border-color: #423a33 !important;
+    }
+    html.dark input::placeholder {
+      color: #7c7268;
+    }
+    html.dark #wordPopover {
+      background: #24201d !important;
+      border-color: #4a4139 !important;
+      color: #f5f0ea !important;
+    }
+    html.dark #wordPopover .text-\[\#1f1b18\] { color: #f5f0ea !important; }
+    html.dark .aflt-btn.bg-\[\#eef6ff\] { background-color: #142238 !important; color: #93c5fd !important; }
+    html.dark .aflt-btn.bg-\[\#eefaf2\] { background-color: #12261c !important; color: #86efac !important; }
+    html.dark .aflt-btn.bg-\[\#fff4ed\] { background-color: #2c1d13 !important; color: #fdba74 !important; }
+    html.dark .aflt-btn.bg-\[\#f5f3ff\] { background-color: #211834 !important; color: #c4b5fd !important; }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-24">
+<body class="min-h-screen antialiased overflow-x-hidden">
+  <div class="app-shell max-w-5xl mx-auto px-3 sm:px-5 py-3.5 sm:py-6">
     <!-- Header -->
     <header class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
       <div class="flex items-center gap-3 min-w-0">
@@ -136,7 +265,10 @@
           <span class="text-[#6b6158]">Серия:</span>
           <span id="hdrStreak" class="text-emerald-700 tabular-nums">0</span>
         </div>
-        <button id="soundToggleBtn" type="button" title="Звук" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#e8e1d9] hover:bg-[#f3eee8] text-xs font-semibold transition">
+        <button id="themeToggleBtn" type="button" title="Тёмная тема" aria-label="Переключить тему" class="flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-[#e8e1d9] hover:bg-[#f3eee8] text-sm transition shrink-0">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="soundToggleBtn" type="button" title="Звук" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white border border-[#e8e1d9] hover:bg-[#f3eee8] text-xs font-semibold transition shrink-0">
           <span id="soundIcon">🔊</span>
           <span class="hidden sm:inline" id="soundLabel">Озвучка вкл</span>
         </button>
@@ -171,21 +303,31 @@
 
     <!-- ================= TAB 1: DECODE (STACKED LETTER-SOUND COMPARISON) ================= -->
     <section id="panel-decode" class="tab-panel space-y-4">
-      <div class="bg-white border border-[#e8e1d9] rounded-2xl p-3.5 sm:p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex flex-wrap items-center gap-1.5" id="decodeCatBar">
-            <button type="button" data-cat="all" class="dcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#1f1b18] text-white">Все слова</button>
-            <button type="button" data-cat="food" class="dcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc]">Упаковка и еда</button>
-            <button type="button" data-cat="city" class="dcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc]">Город и вывески</button>
-            <button type="button" data-cat="georgia" class="dcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc]">Батуми и кухня</button>
+      <div class="bg-white border border-[#e8e1d9] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-0">
+            <input id="decodeSearchInput" type="search" placeholder="Поиск по словам: кетчуп, вода, კარგად…" class="flex-1 min-w-0 px-3 py-1.5 text-xs sm:text-sm rounded-xl border border-[#dcd4ca] bg-[#faf8f5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b83227]/30" />
+            <button id="decodeRandBtn" type="button" title="Случайное слово из списка" class="px-2.5 py-1.5 rounded-xl bg-[#f5f1ec] hover:bg-[#ebe4dc] border border-[#e8e1d9] text-xs font-semibold transition shrink-0">🎲 Случайное</button>
           </div>
-          <label class="inline-flex items-center gap-2 text-xs font-medium text-[#4f463f] cursor-pointer select-none">
-            <input id="blindModeToggle" type="checkbox" class="rounded border-[#cfc6bc] accent-[#b83227] w-4 h-4" />
-            Скрыть звуки (проверь себя)
-          </label>
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+            <label for="decodeCatSelect" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6b6158] shrink-0">
+              <span>Категория:</span>
+              <select id="decodeCatSelect" aria-label="Категория слов" class="text-xs font-semibold bg-[#faf8f5] border border-[#dcd4ca] rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#b83227]/30 max-w-[170px] sm:max-w-[200px]"></select>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#4f463f] cursor-pointer select-none shrink-0">
+              <input id="blindModeToggle" type="checkbox" class="rounded border-[#cfc6bc] accent-[#b83227] w-4 h-4" />
+              <span class="hidden sm:inline">Скрыть звуки (проверь себя)</span>
+              <span class="sm:hidden">Скрыть звуки</span>
+            </label>
+          </div>
         </div>
 
-        <div id="wordChips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center justify-between text-[11px] text-[#8a7e73]">
+          <span id="decodeFilterHint">Категория: Базовый старт</span>
+          <span>Найдено: <strong id="decodeFoundCount" class="text-[#b83227] tabular-nums">0</strong></span>
+        </div>
+
+        <div id="wordChips" class="flex flex-wrap gap-1.5 max-h-[140px] sm:max-h-[168px] overflow-y-auto pr-0.5"></div>
       </div>
 
       <!-- Main stacked comparison card -->
@@ -317,7 +459,7 @@
         <div id="bldFeedback" class="hidden mt-4 rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3"></div>
 
         <div class="mt-6">
-          <div class="text-xs font-semibold text-[#6b6158] mb-2">1 клик — послушать букву • 2 клика — вставить в слово:</div>
+          <div class="text-xs font-semibold text-[#6b6158] mb-2">1 тап/клик — послушать букву • 2 тапа/клика — вставить в слово:</div>
           <div id="bldPool" class="flex flex-wrap gap-2 justify-center sm:justify-start"></div>
         </div>
 
@@ -400,7 +542,6 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="pairsCards"></div>
       </div>
     </section>
-  </div>
 
     <!-- ================= TAB 5: DICTIONARY (555 EVERYDAY WORDS) ================= -->
     <section id="panel-dictionary" class="tab-panel hidden space-y-4">
@@ -424,9 +565,10 @@
         <div id="dictEmpty" class="hidden text-center py-8 text-sm text-[#6b6158]">Ничего не найдено — попробуй другое слово или категорию.</div>
       </div>
     </section>
+  </div>
 
   <!-- Floating translation & pronunciation popup (for text selection AND clicked word chips) -->
-  <div id="wordPopover" class="fixed z-50 hidden max-w-xs sm:max-w-sm rounded-2xl bg-[#1f1b18] text-white shadow-2xl border border-[#3a332d] px-4 py-3 pop-in">
+  <div id="wordPopover" class="fixed z-50 hidden safe-popover rounded-2xl bg-[#1f1b18] text-white shadow-2xl border border-[#3a332d] px-4 py-3 pop-in">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
@@ -677,7 +819,8 @@
       seenWords: new Set(['classic-ketchup']),
       soundOn: true,
       activeTab: 'decode',
-      decodeCat: 'all',
+      decodeCat: 'starter',
+      decodeSearch: '',
       decodeWordId: 'classic-ketchup',
       customKa: null,
       blindMode: false,
@@ -791,13 +934,13 @@
       const vh = window.innerHeight;
       const pw = Math.min(340, vw - pad * 2);
       let left = (vw - pw) / 2;
-      let top = vh - 140;
+      let top = vh - 148;
 
       if (anchorRect && (anchorRect.width > 0 || anchorRect.height > 0)) {
         left = Math.max(pad, Math.min(vw - pw - pad, anchorRect.left + anchorRect.width / 2 - pw / 2));
-        top = anchorRect.top - 118;
+        top = anchorRect.top - 122;
         if (top < pad) top = anchorRect.bottom + 10;
-        if (top + 110 > vh - pad) top = vh - 125;
+        if (top + 116 > vh - pad) top = Math.max(pad, vh - 140);
       }
 
       popEl.style.left = `${left}px`;
@@ -837,9 +980,9 @@
       if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Trigger popover when user selects Georgian text anywhere on the page!
-    document.addEventListener('mouseup', (e) => {
-      if (popEl.contains(e.target)) return;
+    // Trigger popover when user selects Georgian text anywhere on the page (mouse + touch)!
+    function handleTextSelectionPopover(e) {
+      if (e && popEl.contains(e.target)) return;
       const sel = window.getSelection();
       const text = (sel ? sel.toString() : '').trim();
       if (text && [...text].some(c => LETTER_MAP[c]) && text.length <= 40) {
@@ -847,7 +990,11 @@
         const rect = range ? range.getBoundingClientRect() : null;
         showWordPopover(text, rect, false);
       }
-    });
+    }
+    document.addEventListener('mouseup', handleTextSelectionPopover);
+    document.addEventListener('touchend', (e) => {
+      setTimeout(() => handleTextSelectionPopover(e), 90);
+    }, { passive: true });
 
     // Delegated clicks for clickable Georgian word chips & letter buttons
     document.addEventListener('click', (e) => {
@@ -895,6 +1042,24 @@
 
     document.getElementById('logoSpeakBtn').addEventListener('click', () => speakLetter('ქ'));
 
+    function applyTheme(isDark, save = false) {
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('themeIcon');
+      const btn = document.getElementById('themeToggleBtn');
+      const meta = document.getElementById('themeColorMeta');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      if (btn) btn.title = isDark ? 'Светлая тема' : 'Тёмная тема';
+      if (meta) meta.setAttribute('content', isDark ? '#12100e' : '#faf8f5');
+      if (save) {
+        try { localStorage.setItem('ka_games_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+    }
+    applyTheme(document.documentElement.classList.contains('dark'), false);
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      playChime('tap');
+      applyTheme(!document.documentElement.classList.contains('dark'), true);
+    });
+
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
       state.soundOn = !state.soundOn;
       if (!state.soundOn) stopCurrentAudio();
@@ -904,14 +1069,133 @@
     });
 
     // ==================== TAB 1: DECODE ====================
+    const DECODE_ALL_WORDS = (() => {
+      const seenKa = new Set();
+      const out = [];
+      WORDS.forEach(w => {
+        seenKa.add(w.ka);
+        out.push({
+          ...w,
+          isStarter: true,
+          dictCat: null
+        });
+      });
+      DICT_LIST.forEach(item => {
+        if (seenKa.has(item.ka)) return;
+        seenKa.add(item.ka);
+        out.push({
+          id: item.id || `dict_${item.ka}`,
+          ka: item.ka,
+          ru: item.ru,
+          translit: null,
+          cat: item.cat,
+          catLabel: item.cat,
+          note: '',
+          isStarter: false,
+          dictCat: item.cat
+        });
+      });
+      return out;
+    })();
+
+    let decodeCatsBuilt = false;
+
+    function buildDecodeCats() {
+      if (decodeCatsBuilt) return;
+      decodeCatsBuilt = true;
+      const sel = document.getElementById('decodeCatSelect');
+      if (!sel) return;
+
+      const dictCounts = {};
+      DICT_LIST.forEach(w => { dictCounts[w.cat] = (dictCounts[w.cat] || 0) + 1; });
+
+      const cats = [
+        { key: 'starter', label: `База (${WORDS.length})` },
+        { key: 'all', label: `Все слова (${DECODE_ALL_WORDS.length})` },
+        ...Object.keys(dictCounts).map(k => ({ key: `dict:${k}`, label: `${k} (${dictCounts[k]})` }))
+      ];
+
+      sel.innerHTML = '';
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.key;
+        opt.textContent = c.label;
+        if (c.key === state.decodeCat) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      sel.addEventListener('change', () => {
+        playChime('tap');
+        state.decodeCat = sel.value;
+        const list = getFilteredDecodeWords();
+        if (list.length && !list.some(w => w.id === state.decodeWordId)) {
+          state.decodeWordId = list[0].id;
+          state.customKa = null;
+          state.revealedCols.clear();
+          state.selectedLetterCh = null;
+        }
+        renderDecode();
+      });
+    }
+
+    function getFilteredDecodeWords() {
+      const q = (state.decodeSearch || '').trim().toLowerCase();
+      let base;
+      if (state.decodeCat === 'all' || (q && state.decodeCat === 'starter')) {
+        base = DECODE_ALL_WORDS;
+      } else if (state.decodeCat === 'starter') {
+        base = DECODE_ALL_WORDS.filter(w => w.isStarter);
+      } else if (state.decodeCat.startsWith('dict:')) {
+        const targetCat = state.decodeCat.slice(5);
+        base = DECODE_ALL_WORDS.filter(w => {
+          if (w.dictCat === targetCat) return true;
+          const dictMatch = DICT_LIST.find(d => d.ka === w.ka);
+          return dictMatch && dictMatch.cat === targetCat;
+        });
+      } else {
+        base = DECODE_ALL_WORDS.filter(w => w.cat === state.decodeCat);
+      }
+      if (!q) return base;
+      return base.filter(w => {
+        const tr = (w.translit || transliterateKa(w.ka)).toLowerCase();
+        return w.ru.toLowerCase().includes(q) || w.ka.toLowerCase().includes(q) || tr.includes(q);
+      });
+    }
+
     function getDecodeWord() {
-      return WORDS.find(w => w.id === state.decodeWordId) || WORDS[0];
+      return DECODE_ALL_WORDS.find(w => w.id === state.decodeWordId) || DECODE_ALL_WORDS[0];
     }
 
     function renderWordChips() {
+      buildDecodeCats();
       const box = document.getElementById('wordChips');
-      const list = state.decodeCat === 'all' ? WORDS : WORDS.filter(w => w.cat === state.decodeCat);
+      const list = getFilteredDecodeWords();
+      const countEl = document.getElementById('decodeFoundCount');
+      if (countEl) countEl.textContent = list.length;
+
+      const hintEl = document.getElementById('decodeFilterHint');
+      if (hintEl) {
+        const q = (state.decodeSearch || '').trim();
+        if (q && state.decodeCat === 'starter') {
+          hintEl.textContent = `Поиск «${q}» по всему словарю`;
+        } else if (q) {
+          const lbl = state.decodeCat === 'all' ? 'Все слова' : state.decodeCat.replace(/^dict:/, '');
+          hintEl.textContent = `Поиск «${q}» (${lbl})`;
+        } else if (state.decodeCat === 'starter') {
+          hintEl.textContent = 'Категория: Базовый старт';
+        } else if (state.decodeCat === 'all') {
+          hintEl.textContent = 'Категория: Все слова';
+        } else {
+          hintEl.textContent = `Категория: ${state.decodeCat.replace(/^dict:/, '')}`;
+        }
+      }
+
       box.innerHTML = '';
+      if (!list.length) {
+        box.innerHTML = '<div class="text-xs text-[#8a7e73] py-2">Ничего не найдено — попробуй другое слово или категорию «Все».</div>';
+        return;
+      }
+
       list.forEach(w => {
         const active = !state.customKa && w.id === state.decodeWordId;
         const btn = document.createElement('button');
@@ -972,7 +1256,7 @@
           col.type = 'button';
           const isSelected = state.selectedLetterCh === ch && !hiddenSound;
           const colorCls = info ? catClass(info.cat) : 'bg-[#f5f1ec] text-[#4f463f] border-[#e8e1d9]';
-          col.className = `letter-col ${colorCls} ${isSelected ? 'selected' : ''} border rounded-2xl px-2 py-2 flex flex-col items-center justify-between min-w-[56px] sm:min-w-[68px] cursor-pointer focus:outline-none relative`;
+          col.className = `letter-col ${colorCls} ${isSelected ? 'selected' : ''} border rounded-2xl px-2 py-2 flex flex-col items-center justify-between min-w-[48px] sm:min-w-[68px] cursor-pointer focus:outline-none relative`;
 
           const soundDisplay = hiddenSound ? '?' : (info ? info.ru : ch);
           const ipaDisplay = hiddenSound ? 'нажми' : (info ? `[${info.ipa}]` : '');
@@ -1053,8 +1337,8 @@
         renderStackedWords(state.customKa);
       } else {
         document.getElementById('decodeRuTitle').textContent = w.ru;
-        document.getElementById('decodeBadge').textContent = w.catLabel;
-        document.getElementById('decodeTranslit').textContent = w.translit;
+        document.getElementById('decodeBadge').textContent = w.catLabel || w.cat || 'Словарь';
+        document.getElementById('decodeTranslit').textContent = w.translit || transliterateKa(w.ka);
         document.getElementById('decodeNote').textContent = w.note ? ` — ${w.note}` : '';
         const mobNote = document.getElementById('decodeNoteMobile');
         mobNote.textContent = w.note || '';
@@ -1075,24 +1359,28 @@
       speakWord(text);
     });
 
-    document.querySelectorAll('.dcat-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        playChime('tap');
-        state.decodeCat = btn.dataset.cat;
-        document.querySelectorAll('.dcat-btn').forEach(b => {
-          b.className = b.dataset.cat === state.decodeCat
-            ? 'dcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#1f1b18] text-white'
-            : 'dcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc]';
-        });
-        const list = state.decodeCat === 'all' ? WORDS : WORDS.filter(w => w.cat === state.decodeCat);
-        if (!list.some(w => w.id === state.decodeWordId) && list[0]) {
-          state.decodeWordId = list[0].id;
-          state.customKa = null;
-          state.revealedCols.clear();
-          state.selectedLetterCh = null;
-        }
-        renderDecode();
-      });
+    document.getElementById('decodeSearchInput').addEventListener('input', (e) => {
+      state.decodeSearch = e.target.value;
+      renderWordChips();
+    });
+
+    document.getElementById('decodeRandBtn').addEventListener('click', () => {
+      playChime('tap');
+      const list = getFilteredDecodeWords();
+      if (!list.length) return;
+      let next = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1 && next.id === state.decodeWordId) {
+        next = list[(list.indexOf(next) + 1) % list.length];
+      }
+      state.decodeWordId = next.id;
+      state.customKa = null;
+      state.revealedCols.clear();
+      state.selectedLetterCh = null;
+      state.seenWords.add(next.id);
+      updateStatsUI();
+      persist();
+      renderDecode();
+      speakWord(next.ka);
     });
 
     document.getElementById('blindModeToggle').addEventListener('change', (e) => {
@@ -1109,7 +1397,8 @@
     });
 
     function shiftDecodeWord(dir) {
-      const list = state.decodeCat === 'all' ? WORDS : WORDS.filter(w => w.cat === state.decodeCat);
+      const list = getFilteredDecodeWords();
+      if (!list.length) return;
       const curIdx = list.findIndex(w => w.id === state.decodeWordId);
       const next = list[(curIdx + dir + list.length) % list.length];
       state.decodeWordId = next.id;
@@ -1288,42 +1577,47 @@
           ? 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-[#ece6df] bg-[#f5f2ee] text-[#c7bdb3] ka text-2xl sm:text-3xl font-bold cursor-not-allowed'
           : 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-[#e0d8cf] bg-white hover:border-[#b83227] hover:-translate-y-0.5 shadow-sm ka text-2xl sm:text-3xl font-bold transition select-none';
         btn.textContent = item.ch;
-        btn.title = '1 клик — звук буквы, 2 клика — вставить';
+        btn.title = '1 тап/клик — звук буквы, 2 тапа/клика — вставить';
         btn.addEventListener('click', () => {
           if (item.used) return;
+          const now = Date.now();
+          const isDoubleTap = state.lastTileId === item.id && (now - (state.lastTileTime || 0)) < 380;
+          if (isDoubleTap) {
+            state.lastTileId = null;
+            state.lastTileTime = 0;
+            const target = state.bldOrder[state.bldPlaced.length];
+            if (!target) return;
+            if (item.ch === target) {
+              item.used = true;
+              state.bldPlaced.push(item.ch);
+              if (state.bldPlaced.length === state.bldOrder.length) {
+                addPoints(15);
+                state.bldSolved.add(w.id || w.ka);
+                persist();
+                const fb = document.getElementById('bldFeedback');
+                const tr = w.translit || transliterateKa(w.ka);
+                fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-3 flex-wrap pop-in';
+                fb.innerHTML = `<span>Отлично! <span class="ka font-bold">${w.ka}</span> (${tr})</span><button type="button" class="ka-word-chip" data-ka-word="${w.ka}">🔊 Послушать</button>`;
+                fb.classList.remove('hidden');
+                speakWord(w.ka);
+                if (state.bldSolved.size % 3 === 0) celebrate();
+              } else {
+                speakLetter(item.ch);
+              }
+              renderBuilder();
+            } else {
+              playChime('err');
+              resetStreak();
+              btn.classList.add('shake', 'border-red-400', 'bg-red-50');
+              setTimeout(() => btn.classList.remove('shake', 'border-red-400', 'bg-red-50'), 320);
+            }
+            return;
+          }
+          state.lastTileId = item.id;
+          state.lastTileTime = now;
           speakLetter(item.ch);
           btn.classList.add('playing', 'border-[#b83227]');
           setTimeout(() => btn.classList.remove('playing', 'border-[#b83227]'), 420);
-        });
-        btn.addEventListener('dblclick', (e) => {
-          e.preventDefault();
-          if (item.used) return;
-          const target = state.bldOrder[state.bldPlaced.length];
-          if (!target) return;
-          if (item.ch === target) {
-            item.used = true;
-            state.bldPlaced.push(item.ch);
-            if (state.bldPlaced.length === state.bldOrder.length) {
-              addPoints(15);
-              state.bldSolved.add(w.id || w.ka);
-              persist();
-              const fb = document.getElementById('bldFeedback');
-              const tr = w.translit || transliterateKa(w.ka);
-              fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-3 flex-wrap pop-in';
-              fb.innerHTML = `<span>Отлично! <span class="ka font-bold">${w.ka}</span> (${tr})</span><button type="button" class="ka-word-chip" data-ka-word="${w.ka}">🔊 Послушать</button>`;
-              fb.classList.remove('hidden');
-              speakWord(w.ka);
-              if (state.bldSolved.size % 3 === 0) celebrate();
-            } else {
-              speakLetter(item.ch);
-            }
-            renderBuilder();
-          } else {
-            playChime('err');
-            resetStreak();
-            btn.classList.add('shake', 'border-red-400', 'bg-red-50');
-            setTimeout(() => btn.classList.remove('shake', 'border-red-400', 'bg-red-50'), 320);
-          }
         });
         pool.appendChild(btn);
       });
