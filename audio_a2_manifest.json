@@ -1,0 +1,2465 @@
+{
+  "language": "ka-GE",
+  "voice": "Kore",
+  "version": "2.0-a2",
+  "words": [
+    {
+      "id": "a2_001",
+      "ka": "ვარ",
+      "ru": "есть (я)",
+      "en": "am (I)",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_001.mp3"
+    },
+    {
+      "id": "a2_002",
+      "ka": "ხარ",
+      "ru": "есть (ты)",
+      "en": "are (you sg.)",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_002.mp3"
+    },
+    {
+      "id": "a2_003",
+      "ka": "არ",
+      "ru": "не (отрицание)",
+      "en": "not",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_003.mp3"
+    },
+    {
+      "id": "a2_004",
+      "ka": "ვერ",
+      "ru": "не могу (по обстоятельствам)",
+      "en": "cannot (unable)",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_004.mp3"
+    },
+    {
+      "id": "a2_005",
+      "ka": "რადგან",
+      "ru": "потому что",
+      "en": "because / since",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_005.mp3"
+    },
+    {
+      "id": "a2_006",
+      "ka": "იმიტომ",
+      "ru": "поэтому / потому",
+      "en": "therefore / because",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_006.mp3"
+    },
+    {
+      "id": "a2_007",
+      "ka": "თორემ",
+      "ru": "а то / иначе",
+      "en": "otherwise",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_007.mp3"
+    },
+    {
+      "id": "a2_008",
+      "ka": "თუმცა",
+      "ru": "хотя",
+      "en": "although",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_008.mp3"
+    },
+    {
+      "id": "a2_009",
+      "ka": "ჯერ არ",
+      "ru": "ещё не",
+      "en": "not yet",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_009.mp3"
+    },
+    {
+      "id": "a2_010",
+      "ka": "ისევ",
+      "ru": "снова / опять",
+      "en": "again",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_010.mp3"
+    },
+    {
+      "id": "a2_011",
+      "ka": "გთხოვ",
+      "ru": "пожалуйста (прошу)",
+      "en": "please (sg.)",
+      "cat": "Общение",
+      "file": "audio/words/a2_011.mp3"
+    },
+    {
+      "id": "a2_012",
+      "ka": "არაუშავს",
+      "ru": "ничего страшного",
+      "en": "it is okay / no worries",
+      "cat": "Общение",
+      "file": "audio/words/a2_012.mp3"
+    },
+    {
+      "id": "a2_013",
+      "ka": "მოკლედ",
+      "ru": "короче говоря",
+      "en": "in short",
+      "cat": "Общение",
+      "file": "audio/words/a2_013.mp3"
+    },
+    {
+      "id": "a2_014",
+      "ka": "კარგია",
+      "ru": "хорошо / это хорошо",
+      "en": "it is good",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_014.mp3"
+    },
+    {
+      "id": "a2_015",
+      "ka": "თბილისია",
+      "ru": "это Тбилиси",
+      "en": "it is Tbilisi",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_015.mp3"
+    },
+    {
+      "id": "a2_016",
+      "ka": "ბათუმია",
+      "ru": "это Батуми",
+      "en": "it is Batumi",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_016.mp3"
+    },
+    {
+      "id": "a2_017",
+      "ka": "სახლში",
+      "ru": "дома / в доме",
+      "en": "at home",
+      "cat": "Город",
+      "file": "audio/words/a2_017.mp3"
+    },
+    {
+      "id": "a2_018",
+      "ka": "ბათუმში",
+      "ru": "в Батуми",
+      "en": "in Batumi",
+      "cat": "Город",
+      "file": "audio/words/a2_018.mp3"
+    },
+    {
+      "id": "a2_019",
+      "ka": "თბილისში",
+      "ru": "в Тбилиси",
+      "en": "in Tbilisi",
+      "cat": "Город",
+      "file": "audio/words/a2_019.mp3"
+    },
+    {
+      "id": "a2_020",
+      "ka": "მაგიდაზე",
+      "ru": "на столе",
+      "en": "on the table",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_020.mp3"
+    },
+    {
+      "id": "a2_021",
+      "ka": "კაფეში",
+      "ru": "в кафе",
+      "en": "at the cafe",
+      "cat": "Город",
+      "file": "audio/words/a2_021.mp3"
+    },
+    {
+      "id": "a2_022",
+      "ka": "მაღაზიაში",
+      "ru": "в магазине",
+      "en": "in the shop",
+      "cat": "Покупки",
+      "file": "audio/words/a2_022.mp3"
+    },
+    {
+      "id": "a2_023",
+      "ka": "ბანკში",
+      "ru": "в банке",
+      "en": "at the bank",
+      "cat": "Покупки",
+      "file": "audio/words/a2_023.mp3"
+    },
+    {
+      "id": "a2_024",
+      "ka": "აფთიაქში",
+      "ru": "в аптеке",
+      "en": "at the pharmacy",
+      "cat": "Город",
+      "file": "audio/words/a2_024.mp3"
+    },
+    {
+      "id": "a2_025",
+      "ka": "ქალაქში",
+      "ru": "в городе",
+      "en": "in the city",
+      "cat": "Город",
+      "file": "audio/words/a2_025.mp3"
+    },
+    {
+      "id": "a2_026",
+      "ka": "სახლიდან",
+      "ru": "из дома",
+      "en": "from home",
+      "cat": "Город",
+      "file": "audio/words/a2_026.mp3"
+    },
+    {
+      "id": "a2_027",
+      "ka": "სამსახურში",
+      "ru": "на работе",
+      "en": "at work",
+      "cat": "Город",
+      "file": "audio/words/a2_027.mp3"
+    },
+    {
+      "id": "a2_028",
+      "ka": "სამსახურიდან",
+      "ru": "с работы",
+      "en": "from work",
+      "cat": "Город",
+      "file": "audio/words/a2_028.mp3"
+    },
+    {
+      "id": "a2_029",
+      "ka": "მეგობართან",
+      "ru": "у друга / к другу",
+      "en": "at/to a friend's",
+      "cat": "Люди",
+      "file": "audio/words/a2_029.mp3"
+    },
+    {
+      "id": "a2_030",
+      "ka": "ჩემთვის",
+      "ru": "для меня",
+      "en": "for me",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_030.mp3"
+    },
+    {
+      "id": "a2_031",
+      "ka": "შენთვის",
+      "ru": "для тебя",
+      "en": "for you",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_031.mp3"
+    },
+    {
+      "id": "a2_032",
+      "ka": "ჩემთან",
+      "ru": "у меня / со мной",
+      "en": "with me / at my place",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_032.mp3"
+    },
+    {
+      "id": "a2_033",
+      "ka": "შენთან",
+      "ru": "у тебя / с тобой",
+      "en": "with you / at your place",
+      "cat": "Грамматика",
+      "file": "audio/words/a2_033.mp3"
+    },
+    {
+      "id": "a2_034",
+      "ka": "გინდა",
+      "ru": "ты хочешь",
+      "en": "you want",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_034.mp3"
+    },
+    {
+      "id": "a2_035",
+      "ka": "მოგწონს",
+      "ru": "тебе нравится",
+      "en": "you like",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_035.mp3"
+    },
+    {
+      "id": "a2_036",
+      "ka": "გიყვარს",
+      "ru": "ты любишь",
+      "en": "you love",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_036.mp3"
+    },
+    {
+      "id": "a2_037",
+      "ka": "გაქვს",
+      "ru": "у тебя есть (вещь)",
+      "en": "you have (thing)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_037.mp3"
+    },
+    {
+      "id": "a2_038",
+      "ka": "გყავს",
+      "ru": "у тебя есть (человек/животное)",
+      "en": "you have (person/pet)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_038.mp3"
+    },
+    {
+      "id": "a2_039",
+      "ka": "შეგიძლია",
+      "ru": "ты можешь",
+      "en": "you can",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_039.mp3"
+    },
+    {
+      "id": "a2_040",
+      "ka": "გჭირდება",
+      "ru": "тебе нужно",
+      "en": "you need",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_040.mp3"
+    },
+    {
+      "id": "a2_041",
+      "ka": "მგონი",
+      "ru": "мне кажется / думаю",
+      "en": "I think / maybe",
+      "cat": "Общение",
+      "file": "audio/words/a2_041.mp3"
+    },
+    {
+      "id": "a2_042",
+      "ka": "ვფიქრობ",
+      "ru": "я думаю",
+      "en": "I think",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_042.mp3"
+    },
+    {
+      "id": "a2_043",
+      "ka": "გესმის",
+      "ru": "ты слышишь / понимаешь",
+      "en": "you hear / understand",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_043.mp3"
+    },
+    {
+      "id": "a2_044",
+      "ka": "მინდოდა",
+      "ru": "я хотел(а)",
+      "en": "I wanted",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_044.mp3"
+    },
+    {
+      "id": "a2_045",
+      "ka": "შეიძლებოდა",
+      "ru": "можно было",
+      "en": "it was possible",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_045.mp3"
+    },
+    {
+      "id": "a2_046",
+      "ka": "მეშინია",
+      "ru": "мне страшно / боюсь",
+      "en": "I am afraid",
+      "cat": "Описания",
+      "file": "audio/words/a2_046.mp3"
+    },
+    {
+      "id": "a2_047",
+      "ka": "მიხარია",
+      "ru": "я рад(а)",
+      "en": "I am glad",
+      "cat": "Описания",
+      "file": "audio/words/a2_047.mp3"
+    },
+    {
+      "id": "a2_048",
+      "ka": "მტკივა",
+      "ru": "у меня болит",
+      "en": "it hurts / I have pain",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_048.mp3"
+    },
+    {
+      "id": "a2_049",
+      "ka": "მცივა",
+      "ru": "мне холодно",
+      "en": "I am cold",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_049.mp3"
+    },
+    {
+      "id": "a2_050",
+      "ka": "მცხელა",
+      "ru": "мне жарко",
+      "en": "I am hot",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_050.mp3"
+    },
+    {
+      "id": "a2_051",
+      "ka": "მშია",
+      "ru": "я голоден / хочу есть",
+      "en": "I am hungry",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_051.mp3"
+    },
+    {
+      "id": "a2_052",
+      "ka": "მწყურია",
+      "ru": "хочу пить",
+      "en": "I am thirsty",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_052.mp3"
+    },
+    {
+      "id": "a2_053",
+      "ka": "ვიღლები",
+      "ru": "я устаю",
+      "en": "I get tired",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_053.mp3"
+    },
+    {
+      "id": "a2_054",
+      "ka": "თავი",
+      "ru": "голова",
+      "en": "head",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_054.mp3"
+    },
+    {
+      "id": "a2_055",
+      "ka": "მუცელი",
+      "ru": "живот",
+      "en": "stomach",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_055.mp3"
+    },
+    {
+      "id": "a2_056",
+      "ka": "ყელი",
+      "ru": "горло",
+      "en": "throat",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_056.mp3"
+    },
+    {
+      "id": "a2_057",
+      "ka": "სიცხე",
+      "ru": "температура / жар",
+      "en": "fever / heat",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_057.mp3"
+    },
+    {
+      "id": "a2_058",
+      "ka": "წამალი",
+      "ru": "лекарство",
+      "en": "medicine",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_058.mp3"
+    },
+    {
+      "id": "a2_059",
+      "ka": "რეცეპტი",
+      "ru": "рецепт",
+      "en": "prescription / recipe",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_059.mp3"
+    },
+    {
+      "id": "a2_060",
+      "ka": "ტკივილგამაყუჩებელი",
+      "ru": "обезболивающее",
+      "en": "painkiller",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_060.mp3"
+    },
+    {
+      "id": "a2_061",
+      "ka": "კლინიკა",
+      "ru": "клиника",
+      "en": "clinic",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_061.mp3"
+    },
+    {
+      "id": "a2_062",
+      "ka": "სასწრაფო",
+      "ru": "скорая помощь",
+      "en": "ambulance",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_062.mp3"
+    },
+    {
+      "id": "a2_063",
+      "ka": "ჯანმრთელობა",
+      "ru": "здоровье",
+      "en": "health",
+      "cat": "Здоровье",
+      "file": "audio/words/a2_063.mp3"
+    },
+    {
+      "id": "a2_064",
+      "ka": "ბარათით",
+      "ru": "картой",
+      "en": "by card",
+      "cat": "Покупки",
+      "file": "audio/words/a2_064.mp3"
+    },
+    {
+      "id": "a2_065",
+      "ka": "ნაღდით",
+      "ru": "наличными",
+      "en": "in cash",
+      "cat": "Покупки",
+      "file": "audio/words/a2_065.mp3"
+    },
+    {
+      "id": "a2_066",
+      "ka": "კილოგრამი",
+      "ru": "килограмм",
+      "en": "kilogram",
+      "cat": "Покупки",
+      "file": "audio/words/a2_066.mp3"
+    },
+    {
+      "id": "a2_067",
+      "ka": "ღირს",
+      "ru": "стоит (цена)",
+      "en": "costs",
+      "cat": "Покупки",
+      "file": "audio/words/a2_067.mp3"
+    },
+    {
+      "id": "a2_068",
+      "ka": "გადახდა",
+      "ru": "оплата",
+      "en": "payment",
+      "cat": "Покупки",
+      "file": "audio/words/a2_068.mp3"
+    },
+    {
+      "id": "a2_069",
+      "ka": "გადავიხდი",
+      "ru": "я оплачу",
+      "en": "I will pay",
+      "cat": "Покупки",
+      "file": "audio/words/a2_069.mp3"
+    },
+    {
+      "id": "a2_070",
+      "ka": "გადმორიცხვა",
+      "ru": "перевод (денежный)",
+      "en": "bank transfer",
+      "cat": "Покупки",
+      "file": "audio/words/a2_070.mp3"
+    },
+    {
+      "id": "a2_071",
+      "ka": "ვალუტა",
+      "ru": "валюта",
+      "en": "currency",
+      "cat": "Покупки",
+      "file": "audio/words/a2_071.mp3"
+    },
+    {
+      "id": "a2_072",
+      "ka": "კურსი",
+      "ru": "курс (валюты)",
+      "en": "exchange rate",
+      "cat": "Покупки",
+      "file": "audio/words/a2_072.mp3"
+    },
+    {
+      "id": "a2_073",
+      "ka": "შევუკვეთავ",
+      "ru": "я закажу",
+      "en": "I will order",
+      "cat": "Еда",
+      "file": "audio/words/a2_073.mp3"
+    },
+    {
+      "id": "a2_074",
+      "ka": "რძით",
+      "ru": "с молоком",
+      "en": "with milk",
+      "cat": "Еда",
+      "file": "audio/words/a2_074.mp3"
+    },
+    {
+      "id": "a2_075",
+      "ka": "უშაქრო",
+      "ru": "без сахара",
+      "en": "without sugar",
+      "cat": "Еда",
+      "file": "audio/words/a2_075.mp3"
+    },
+    {
+      "id": "a2_076",
+      "ka": "შაქრით",
+      "ru": "с сахаром",
+      "en": "with sugar",
+      "cat": "Еда",
+      "file": "audio/words/a2_076.mp3"
+    },
+    {
+      "id": "a2_077",
+      "ka": "პაკეტი",
+      "ru": "пакет",
+      "en": "bag (plastic)",
+      "cat": "Покупки",
+      "file": "audio/words/a2_077.mp3"
+    },
+    {
+      "id": "a2_078",
+      "ka": "ქირა",
+      "ru": "аренда",
+      "en": "rent",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_078.mp3"
+    },
+    {
+      "id": "a2_079",
+      "ka": "მფლობელი",
+      "ru": "хозяин / владелец",
+      "en": "landlord / owner",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_079.mp3"
+    },
+    {
+      "id": "a2_080",
+      "ka": "კომუნალური",
+      "ru": "коммунальные услуги",
+      "en": "utilities",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_080.mp3"
+    },
+    {
+      "id": "a2_081",
+      "ka": "ონკანი",
+      "ru": "кран",
+      "en": "faucet / tap",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_081.mp3"
+    },
+    {
+      "id": "a2_082",
+      "ka": "დენი",
+      "ru": "электричество",
+      "en": "electricity",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_082.mp3"
+    },
+    {
+      "id": "a2_083",
+      "ka": "გაზი",
+      "ru": "газ",
+      "en": "gas",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_083.mp3"
+    },
+    {
+      "id": "a2_084",
+      "ka": "ლიფტი",
+      "ru": "лифт",
+      "en": "elevator",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_084.mp3"
+    },
+    {
+      "id": "a2_085",
+      "ka": "კიბე",
+      "ru": "лестница",
+      "en": "stairs",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_085.mp3"
+    },
+    {
+      "id": "a2_086",
+      "ka": "კონდიციონერი",
+      "ru": "кондиционер",
+      "en": "air conditioner",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_086.mp3"
+    },
+    {
+      "id": "a2_087",
+      "ka": "სარეცხი მანქანა",
+      "ru": "стиральная машина",
+      "en": "washing machine",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_087.mp3"
+    },
+    {
+      "id": "a2_088",
+      "ka": "გაფუჭდა",
+      "ru": "сломалось",
+      "en": "broke down",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_088.mp3"
+    },
+    {
+      "id": "a2_089",
+      "ka": "შეაკეთებენ",
+      "ru": "починят",
+      "en": "will fix",
+      "cat": "Дом и быт",
+      "file": "audio/words/a2_089.mp3"
+    },
+    {
+      "id": "a2_090",
+      "ka": "დავრეკავ",
+      "ru": "я позвоню",
+      "en": "I will call",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_090.mp3"
+    },
+    {
+      "id": "a2_091",
+      "ka": "დარეკვა",
+      "ru": "звонок / позвонить",
+      "en": "to call",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_091.mp3"
+    },
+    {
+      "id": "a2_092",
+      "ka": "მიტანა",
+      "ru": "доставка",
+      "en": "delivery",
+      "cat": "Город",
+      "file": "audio/words/a2_092.mp3"
+    },
+    {
+      "id": "a2_093",
+      "ka": "კურიერი",
+      "ru": "курьер",
+      "en": "courier",
+      "cat": "Город",
+      "file": "audio/words/a2_093.mp3"
+    },
+    {
+      "id": "a2_094",
+      "ka": "აქვე",
+      "ru": "прямо здесь / рядом",
+      "en": "right here / nearby",
+      "cat": "Город",
+      "file": "audio/words/a2_094.mp3"
+    },
+    {
+      "id": "a2_095",
+      "ka": "შორია",
+      "ru": "далеко",
+      "en": "it is far",
+      "cat": "Город",
+      "file": "audio/words/a2_095.mp3"
+    },
+    {
+      "id": "a2_096",
+      "ka": "ახლოსაა",
+      "ru": "близко",
+      "en": "it is close",
+      "cat": "Город",
+      "file": "audio/words/a2_096.mp3"
+    },
+    {
+      "id": "a2_097",
+      "ka": "გზაზე",
+      "ru": "на дороге",
+      "en": "on the road",
+      "cat": "Город",
+      "file": "audio/words/a2_097.mp3"
+    },
+    {
+      "id": "a2_098",
+      "ka": "უბანი",
+      "ru": "район",
+      "en": "district / neighborhood",
+      "cat": "Город",
+      "file": "audio/words/a2_098.mp3"
+    },
+    {
+      "id": "a2_099",
+      "ka": "დილით",
+      "ru": "утром",
+      "en": "in the morning",
+      "cat": "Время",
+      "file": "audio/words/a2_099.mp3"
+    },
+    {
+      "id": "a2_100",
+      "ka": "შუადღისას",
+      "ru": "днём",
+      "en": "at noon / daytime",
+      "cat": "Время",
+      "file": "audio/words/a2_100.mp3"
+    },
+    {
+      "id": "a2_101",
+      "ka": "საღამოს",
+      "ru": "вечером",
+      "en": "in the evening",
+      "cat": "Время",
+      "file": "audio/words/a2_101.mp3"
+    },
+    {
+      "id": "a2_102",
+      "ka": "ღამით",
+      "ru": "ночью",
+      "en": "at night",
+      "cat": "Время",
+      "file": "audio/words/a2_102.mp3"
+    },
+    {
+      "id": "a2_103",
+      "ka": "ახლავე",
+      "ru": "прямо сейчас",
+      "en": "right now",
+      "cat": "Время",
+      "file": "audio/words/a2_103.mp3"
+    },
+    {
+      "id": "a2_104",
+      "ka": "შეხვედრა",
+      "ru": "встреча",
+      "en": "meeting",
+      "cat": "Время",
+      "file": "audio/words/a2_104.mp3"
+    },
+    {
+      "id": "a2_105",
+      "ka": "შევხვდებით",
+      "ru": "увидимся / встретимся",
+      "en": "we will meet",
+      "cat": "Время",
+      "file": "audio/words/a2_105.mp3"
+    },
+    {
+      "id": "a2_106",
+      "ka": "გავდივარ",
+      "ru": "выхожу",
+      "en": "I am leaving / going out",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_106.mp3"
+    },
+    {
+      "id": "a2_107",
+      "ka": "მოვალ",
+      "ru": "я приду",
+      "en": "I will come",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_107.mp3"
+    },
+    {
+      "id": "a2_108",
+      "ka": "წავალ",
+      "ru": "я пойду",
+      "en": "I will go",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_108.mp3"
+    },
+    {
+      "id": "a2_109",
+      "ka": "ვიქნები",
+      "ru": "я буду",
+      "en": "I will be",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_109.mp3"
+    },
+    {
+      "id": "a2_110",
+      "ka": "ვუყურებ",
+      "ru": "я смотрю",
+      "en": "I watch",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_110.mp3"
+    },
+    {
+      "id": "a2_111",
+      "ka": "ვისმენ",
+      "ru": "я слушаю",
+      "en": "I listen",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_111.mp3"
+    },
+    {
+      "id": "a2_112",
+      "ka": "ვამზადებ",
+      "ru": "я готовлю",
+      "en": "I cook / prepare",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_112.mp3"
+    },
+    {
+      "id": "a2_113",
+      "ka": "ვცდილობ",
+      "ru": "я стараюсь",
+      "en": "I try",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_113.mp3"
+    },
+    {
+      "id": "a2_114",
+      "ka": "ვიყიდე",
+      "ru": "я купил(а)",
+      "en": "I bought",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_114.mp3"
+    },
+    {
+      "id": "a2_115",
+      "ka": "წავედი",
+      "ru": "я пошёл / ушла",
+      "en": "I went / left",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_115.mp3"
+    },
+    {
+      "id": "a2_116",
+      "ka": "მოვედი",
+      "ru": "я пришёл / пришла",
+      "en": "I came",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_116.mp3"
+    },
+    {
+      "id": "a2_117",
+      "ka": "მივედი",
+      "ru": "я дошёл / пришёл (туда)",
+      "en": "I arrived (there)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_117.mp3"
+    },
+    {
+      "id": "a2_118",
+      "ka": "გავაკეთე",
+      "ru": "я сделал(а)",
+      "en": "I did / made",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_118.mp3"
+    },
+    {
+      "id": "a2_119",
+      "ka": "ვთქვი",
+      "ru": "я сказал(а)",
+      "en": "I said",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_119.mp3"
+    },
+    {
+      "id": "a2_120",
+      "ka": "ვნახე",
+      "ru": "я увидел(а) / посмотрел(а)",
+      "en": "I saw",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_120.mp3"
+    },
+    {
+      "id": "a2_121",
+      "ka": "ვჭამე",
+      "ru": "я съел(а)",
+      "en": "I ate",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_121.mp3"
+    },
+    {
+      "id": "a2_122",
+      "ka": "დავლიე",
+      "ru": "я выпил(а)",
+      "en": "I drank",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_122.mp3"
+    },
+    {
+      "id": "a2_123",
+      "ka": "დავწერე",
+      "ru": "я написал(а)",
+      "en": "I wrote",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_123.mp3"
+    },
+    {
+      "id": "a2_124",
+      "ka": "წავიკითხე",
+      "ru": "я прочитал(а)",
+      "en": "I read (past)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_124.mp3"
+    },
+    {
+      "id": "a2_125",
+      "ka": "ვიყავი",
+      "ru": "я был(а)",
+      "en": "I was",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_125.mp3"
+    },
+    {
+      "id": "a2_126",
+      "ka": "იყიდა",
+      "ru": "купил(а) (он/она)",
+      "en": "bought (he/she)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_126.mp3"
+    },
+    {
+      "id": "a2_127",
+      "ka": "გააკეთა",
+      "ru": "сделал(а) (он/она)",
+      "en": "made (he/she)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_127.mp3"
+    },
+    {
+      "id": "a2_128",
+      "ka": "თქვა",
+      "ru": "сказал(а) (он/она)",
+      "en": "said (he/she)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_128.mp3"
+    },
+    {
+      "id": "a2_129",
+      "ka": "ნახა",
+      "ru": "увидел(а) (он/она)",
+      "en": "saw (he/she)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_129.mp3"
+    },
+    {
+      "id": "a2_130",
+      "ka": "დაწერა",
+      "ru": "написал(а) (он/она)",
+      "en": "wrote (he/she)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_130.mp3"
+    },
+    {
+      "id": "a2_131",
+      "ka": "ნინომ",
+      "ru": "Нино (эрг.)",
+      "en": "Nino (erg.)",
+      "cat": "Люди",
+      "file": "audio/words/a2_131.mp3"
+    },
+    {
+      "id": "a2_132",
+      "ka": "გიორგიმ",
+      "ru": "Гиорги (эрг.)",
+      "en": "Giorgi (erg.)",
+      "cat": "Люди",
+      "file": "audio/words/a2_132.mp3"
+    },
+    {
+      "id": "a2_133",
+      "ka": "ბებიამ",
+      "ru": "бабушка (эрг.)",
+      "en": "grandma (erg.)",
+      "cat": "Люди",
+      "file": "audio/words/a2_133.mp3"
+    },
+    {
+      "id": "a2_134",
+      "ka": "მამამ",
+      "ru": "папа (эрг.)",
+      "en": "dad (erg.)",
+      "cat": "Люди",
+      "file": "audio/words/a2_134.mp3"
+    },
+    {
+      "id": "a2_135",
+      "ka": "დედამ",
+      "ru": "мама (эрг.)",
+      "en": "mom (erg.)",
+      "cat": "Люди",
+      "file": "audio/words/a2_135.mp3"
+    },
+    {
+      "id": "a2_136",
+      "ka": "მეგობარმა",
+      "ru": "друг (эрг.)",
+      "en": "friend (erg.)",
+      "cat": "Люди",
+      "file": "audio/words/a2_136.mp3"
+    },
+    {
+      "id": "a2_137",
+      "ka": "ფილმი",
+      "ru": "фильм",
+      "en": "movie",
+      "cat": "Досуг",
+      "file": "audio/words/a2_137.mp3"
+    },
+    {
+      "id": "a2_138",
+      "ka": "წერილი",
+      "ru": "письмо",
+      "en": "letter",
+      "cat": "Общение",
+      "file": "audio/words/a2_138.mp3"
+    },
+    {
+      "id": "a2_139",
+      "ka": "ვიყიდო",
+      "ru": "купить (мне)",
+      "en": "to buy (I)",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_139.mp3"
+    },
+    {
+      "id": "a2_140",
+      "ka": "ძვირია",
+      "ru": "дорого / это дорого",
+      "en": "it is expensive",
+      "cat": "Покупки",
+      "file": "audio/words/a2_140.mp3"
+    },
+    {
+      "id": "a2_141",
+      "ka": "მუშაობს",
+      "ru": "работает",
+      "en": "works",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_141.mp3"
+    },
+    {
+      "id": "a2_142",
+      "ka": "დამეხმარო",
+      "ru": "помочь мне",
+      "en": "help me",
+      "cat": "Глаголы",
+      "file": "audio/words/a2_142.mp3"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s_001",
+      "ka": "მე სტუდენტი ვარ",
+      "ru": "Я студент",
+      "en": "I am a student",
+      "source": "sec_1/u1_1/n1_1_1",
+      "file": "audio/sentences/s_001.mp3"
+    },
+    {
+      "id": "s_002",
+      "ka": "შენ ექიმი ხარ",
+      "ru": "Ты врач",
+      "en": "You are a doctor",
+      "source": "sec_1/u1_1/n1_1_1",
+      "file": "audio/sentences/s_002.mp3"
+    },
+    {
+      "id": "s_003",
+      "ka": "ის მასწავლებელი არის",
+      "ru": "Он/она учитель",
+      "en": "He/she is a teacher",
+      "source": "sec_1/u1_1/n1_1_1",
+      "file": "audio/sentences/s_003.mp3"
+    },
+    {
+      "id": "s_004",
+      "ka": "მე მეგობარი ვარ",
+      "ru": "Я друг",
+      "en": "I am a friend",
+      "source": "sec_1/u1_1/n1_1_1",
+      "file": "audio/sentences/s_004.mp3"
+    },
+    {
+      "id": "s_005",
+      "ka": "ეს კარგი ქალაქი არის",
+      "ru": "Это хороший город",
+      "en": "This is a good city",
+      "source": "sec_1/u1_1/n1_1_1",
+      "file": "audio/sentences/s_005.mp3"
+    },
+    {
+      "id": "s_006",
+      "ka": "ბათუმი დიდი ქალაქი არის",
+      "ru": "Батуми — большой город",
+      "en": "Batumi is a big city",
+      "source": "sec_1/u1_1/n1_1_1",
+      "file": "audio/sentences/s_006.mp3"
+    },
+    {
+      "id": "s_007",
+      "ka": "მე ექიმი არ ვარ",
+      "ru": "Я не врач",
+      "en": "I am not a doctor",
+      "source": "sec_1/u1_2/n1_2_1",
+      "file": "audio/sentences/s_007.mp3"
+    },
+    {
+      "id": "s_008",
+      "ka": "ეს ბანკი არ არის",
+      "ru": "Это не банк",
+      "en": "This is not a bank",
+      "source": "sec_1/u1_2/n1_2_1",
+      "file": "audio/sentences/s_008.mp3"
+    },
+    {
+      "id": "s_009",
+      "ka": "შენ სტუდენტი ხარ?",
+      "ru": "Ты студент?",
+      "en": "Are you a student?",
+      "source": "sec_1/u1_2/n1_2_1",
+      "file": "audio/sentences/s_009.mp3"
+    },
+    {
+      "id": "s_010",
+      "ka": "სად არის აფთიაქი?",
+      "ru": "Где аптека?",
+      "en": "Where is the pharmacy?",
+      "source": "sec_1/u1_2/n1_2_1",
+      "file": "audio/sentences/s_010.mp3"
+    },
+    {
+      "id": "s_011",
+      "ka": "ვინ არის ეს?",
+      "ru": "Кто это?",
+      "en": "Who is this?",
+      "source": "sec_1/u1_2/n1_2_1",
+      "file": "audio/sentences/s_011.mp3"
+    },
+    {
+      "id": "s_012",
+      "ka": "რა არის ეს?",
+      "ru": "Что это?",
+      "en": "What is this?",
+      "source": "sec_1/u1_2/n1_2_1",
+      "file": "audio/sentences/s_012.mp3"
+    },
+    {
+      "id": "s_013",
+      "ka": "მე სახლში ვარ",
+      "ru": "Я дома",
+      "en": "I am at home",
+      "source": "sec_1/u1_2/n1_2_2",
+      "file": "audio/sentences/s_013.mp3"
+    },
+    {
+      "id": "s_014",
+      "ka": "ეს კაფე კარგი არის",
+      "ru": "Это кафе хорошее",
+      "en": "This cafe is good",
+      "source": "sec_1/u1_2/n1_2_2",
+      "file": "audio/sentences/s_014.mp3"
+    },
+    {
+      "id": "s_015",
+      "ka": "დედა აქ არის",
+      "ru": "Мама здесь",
+      "en": "Mom is here",
+      "source": "sec_1/u1_2/n1_2_2",
+      "file": "audio/sentences/s_015.mp3"
+    },
+    {
+      "id": "s_016",
+      "ka": "მამა იქ არ არის",
+      "ru": "Папа не там",
+      "en": "Dad is not there",
+      "source": "sec_1/u1_2/n1_2_2",
+      "file": "audio/sentences/s_016.mp3"
+    },
+    {
+      "id": "s_017",
+      "ka": "მე ყავა მინდა",
+      "ru": "Я хочу кофе",
+      "en": "I want coffee",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_017.mp3"
+    },
+    {
+      "id": "s_018",
+      "ka": "შენ ჩაი გინდა?",
+      "ru": "Ты хочешь чай?",
+      "en": "Do you want tea?",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_018.mp3"
+    },
+    {
+      "id": "s_019",
+      "ka": "მე ბათუმი მომწონს",
+      "ru": "Мне нравится Батуми",
+      "en": "I like Batumi",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_019.mp3"
+    },
+    {
+      "id": "s_020",
+      "ka": "შენ ეს კაფე მოგწონს?",
+      "ru": "Тебе нравится это кафе?",
+      "en": "Do you like this cafe?",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_020.mp3"
+    },
+    {
+      "id": "s_021",
+      "ka": "მე ხაჭაპური მიყვარს",
+      "ru": "Я люблю хачапури",
+      "en": "I love khachapuri",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_021.mp3"
+    },
+    {
+      "id": "s_022",
+      "ka": "შენ ღვინო გიყვარს?",
+      "ru": "Ты любишь вино?",
+      "en": "Do you love wine?",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_022.mp3"
+    },
+    {
+      "id": "s_023",
+      "ka": "მე წყალი არ მინდა",
+      "ru": "Я не хочу воду",
+      "en": "I do not want water",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_023.mp3"
+    },
+    {
+      "id": "s_024",
+      "ka": "მე პური უნდა ვიყიდო",
+      "ru": "Мне нужно купить хлеб",
+      "en": "I need to buy bread",
+      "source": "sec_2/u2_1/n2_1_1",
+      "file": "audio/sentences/s_024.mp3"
+    },
+    {
+      "id": "s_025",
+      "ka": "მე ბარათი მაქვს",
+      "ru": "У меня есть карта",
+      "en": "I have a card",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_025.mp3"
+    },
+    {
+      "id": "s_026",
+      "ka": "მე ძმა მყავს",
+      "ru": "У меня есть брат",
+      "en": "I have a brother",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_026.mp3"
+    },
+    {
+      "id": "s_027",
+      "ka": "შენ გასაღები გაქვს?",
+      "ru": "У тебя есть ключ?",
+      "en": "Do you have the key?",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_027.mp3"
+    },
+    {
+      "id": "s_028",
+      "ka": "შენ მეგობარი გყავს?",
+      "ru": "У тебя есть друг?",
+      "en": "Do you have a friend?",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_028.mp3"
+    },
+    {
+      "id": "s_029",
+      "ka": "ერთი ყავა თუ შეიძლება",
+      "ru": "Один кофе, пожалуйста",
+      "en": "One coffee, please",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_029.mp3"
+    },
+    {
+      "id": "s_030",
+      "ka": "ეს რამდენი ღირს?",
+      "ru": "Сколько это стоит?",
+      "en": "How much does this cost?",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_030.mp3"
+    },
+    {
+      "id": "s_031",
+      "ka": "ანგარიში თუ შეიძლება",
+      "ru": "Счёт, пожалуйста",
+      "en": "The bill, please",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_031.mp3"
+    },
+    {
+      "id": "s_032",
+      "ka": "ბარათით გადახდა შეიძლება?",
+      "ru": "Можно оплатить картой?",
+      "en": "Can I pay by card?",
+      "source": "sec_2/u2_2/n2_2_1",
+      "file": "audio/sentences/s_032.mp3"
+    },
+    {
+      "id": "s_033",
+      "ka": "ყავა რძით მინდა",
+      "ru": "Я хочу кофе с молоком",
+      "en": "I want coffee with milk",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_033.mp3"
+    },
+    {
+      "id": "s_034",
+      "ka": "ჩაი უშაქრო მინდა",
+      "ru": "Я хочу чай без сахара",
+      "en": "I want tea without sugar",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_034.mp3"
+    },
+    {
+      "id": "s_035",
+      "ka": "ეს ძალიან ძვირია",
+      "ru": "Это очень дорого",
+      "en": "This is very expensive",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_035.mp3"
+    },
+    {
+      "id": "s_036",
+      "ka": "ერთი პაკეტი გთხოვ",
+      "ru": "Один пакет, пожалуйста",
+      "en": "One bag, please",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_036.mp3"
+    },
+    {
+      "id": "s_037",
+      "ka": "მე ნაღდით გადავიხდი",
+      "ru": "Я оплачу наличными",
+      "en": "I will pay in cash",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_037.mp3"
+    },
+    {
+      "id": "s_038",
+      "ka": "აქ ფასდაკლება არის?",
+      "ru": "Здесь есть скидка?",
+      "en": "Is there a discount here?",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_038.mp3"
+    },
+    {
+      "id": "s_039",
+      "ka": "მე მშია და მწყურია",
+      "ru": "Я голоден и хочу пить",
+      "en": "I am hungry and thirsty",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_039.mp3"
+    },
+    {
+      "id": "s_040",
+      "ka": "ქვითარი მაქვს",
+      "ru": "У меня есть чек",
+      "en": "I have the receipt",
+      "source": "sec_2/u2_2/n2_2_3",
+      "file": "audio/sentences/s_040.mp3"
+    },
+    {
+      "id": "s_041",
+      "ka": "მე კაფეში ვარ",
+      "ru": "Я в кафе",
+      "en": "I am at the cafe",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_041.mp3"
+    },
+    {
+      "id": "s_042",
+      "ka": "გასაღები მაგიდაზე არის",
+      "ru": "Ключ на столе",
+      "en": "The key is on the table",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_042.mp3"
+    },
+    {
+      "id": "s_043",
+      "ka": "მე სახლიდან გამოვდივარ",
+      "ru": "Я выхожу из дома",
+      "en": "I am leaving home",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_043.mp3"
+    },
+    {
+      "id": "s_044",
+      "ka": "ეს შენთვის არის",
+      "ru": "Это для тебя",
+      "en": "This is for you",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_044.mp3"
+    },
+    {
+      "id": "s_045",
+      "ka": "მე მეგობართან ვარ",
+      "ru": "Я у друга",
+      "en": "I am at my friend’s",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_045.mp3"
+    },
+    {
+      "id": "s_046",
+      "ka": "მე თბილისში ვცხოვრობ",
+      "ru": "Я живу в Тбилиси",
+      "en": "I live in Tbilisi",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_046.mp3"
+    },
+    {
+      "id": "s_047",
+      "ka": "მე ბანკში ვმუშაობ",
+      "ru": "Я работаю в банке",
+      "en": "I work at a bank",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_047.mp3"
+    },
+    {
+      "id": "s_048",
+      "ka": "მე სახლიდან ვმუშაობ",
+      "ru": "Я работаю из дома",
+      "en": "I work from home",
+      "source": "sec_3/u3_1/n3_1_2",
+      "file": "audio/sentences/s_048.mp3"
+    },
+    {
+      "id": "s_049",
+      "ka": "მე სამსახურში მივდივარ",
+      "ru": "Я иду на работу",
+      "en": "I am going to work",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_049.mp3"
+    },
+    {
+      "id": "s_050",
+      "ka": "მე სახლში მოვდივარ",
+      "ru": "Я иду домой (сюда)",
+      "en": "I am coming home",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_050.mp3"
+    },
+    {
+      "id": "s_051",
+      "ka": "მე ხინკალს ვჭამ",
+      "ru": "Я ем хинкали",
+      "en": "I am eating khinkali",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_051.mp3"
+    },
+    {
+      "id": "s_052",
+      "ka": "მე წყალი ვსვამ",
+      "ru": "Я пью воду",
+      "en": "I drink water",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_052.mp3"
+    },
+    {
+      "id": "s_053",
+      "ka": "მე მაღაზიაში ვყიდულობ",
+      "ru": "Я покупаю в магазине",
+      "en": "I shop / buy at the store",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_053.mp3"
+    },
+    {
+      "id": "s_054",
+      "ka": "მე წიგნი ვკითხულობ",
+      "ru": "Я читаю книгу",
+      "en": "I am reading a book",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_054.mp3"
+    },
+    {
+      "id": "s_055",
+      "ka": "მე ფილმი ვუყურებ",
+      "ru": "Я смотрю фильм",
+      "en": "I am watching a movie",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_055.mp3"
+    },
+    {
+      "id": "s_056",
+      "ka": "მე ქართული ვსწავლობ",
+      "ru": "Я учу грузинский",
+      "en": "I am learning Georgian",
+      "source": "sec_3/u3_2/n3_2_1",
+      "file": "audio/sentences/s_056.mp3"
+    },
+    {
+      "id": "s_057",
+      "ka": "პირდაპირ და მერე მარჯვნივ",
+      "ru": "Прямо и потом направо",
+      "en": "Straight and then right",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_057.mp3"
+    },
+    {
+      "id": "s_058",
+      "ka": "აქ მარცხნივ გააჩერე",
+      "ru": "Останови здесь слева",
+      "en": "Stop here on the left",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_058.mp3"
+    },
+    {
+      "id": "s_059",
+      "ka": "სადგური აქვე ახლოსაა",
+      "ru": "Станция совсем рядом",
+      "en": "The station is right nearby",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_059.mp3"
+    },
+    {
+      "id": "s_060",
+      "ka": "გაჩერება შორია?",
+      "ru": "Остановка далеко?",
+      "en": "Is the stop far?",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_060.mp3"
+    },
+    {
+      "id": "s_061",
+      "ka": "მეზობელი სახლში არის",
+      "ru": "Сосед дома",
+      "en": "The neighbor is at home",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_061.mp3"
+    },
+    {
+      "id": "s_062",
+      "ka": "ინტერნეტი გაფუჭდა",
+      "ru": "Интернет сломался",
+      "en": "The internet broke",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_062.mp3"
+    },
+    {
+      "id": "s_063",
+      "ka": "პაროლი რა არის?",
+      "ru": "Какой пароль?",
+      "en": "What is the password?",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_063.mp3"
+    },
+    {
+      "id": "s_064",
+      "ka": "ლიფტი არ მუშაობს",
+      "ru": "Лифт не работает",
+      "en": "The elevator is not working",
+      "source": "sec_3/u3_2/n3_2_2",
+      "file": "audio/sentences/s_064.mp3"
+    },
+    {
+      "id": "s_065",
+      "ka": "მე დღეს ვერ მოვალ",
+      "ru": "Я сегодня не смогу прийти",
+      "en": "I cannot come today",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_065.mp3"
+    },
+    {
+      "id": "s_066",
+      "ka": "მე ხვალ არ ვიქნები",
+      "ru": "Меня завтра не будет",
+      "en": "I will not be here tomorrow",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_066.mp3"
+    },
+    {
+      "id": "s_067",
+      "ka": "მე ბარათით გადახდა შემიძლია",
+      "ru": "Я могу оплатить картой",
+      "en": "I can pay by card",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_067.mp3"
+    },
+    {
+      "id": "s_068",
+      "ka": "შეგიძლია დამეხმარო?",
+      "ru": "Ты можешь мне помочь?",
+      "en": "Can you help me?",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_068.mp3"
+    },
+    {
+      "id": "s_069",
+      "ka": "მე ვერ მესმის",
+      "ru": "Я не понимаю / не слышу",
+      "en": "I cannot understand/hear",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_069.mp3"
+    },
+    {
+      "id": "s_070",
+      "ka": "შენ გესმის ქართული?",
+      "ru": "Ты понимаешь грузинский?",
+      "en": "Do you understand Georgian?",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_070.mp3"
+    },
+    {
+      "id": "s_071",
+      "ka": "მე თავი მტკივა",
+      "ru": "У меня болит голова",
+      "en": "I have a headache",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_071.mp3"
+    },
+    {
+      "id": "s_072",
+      "ka": "მე ძალიან მცივა",
+      "ru": "Мне очень холодно",
+      "en": "I am very cold",
+      "source": "sec_4/u4_1/n4_1_1",
+      "file": "audio/sentences/s_072.mp3"
+    },
+    {
+      "id": "s_073",
+      "ka": "ხვალ დილით ბანკში წავალ",
+      "ru": "Завтра утром я пойду в банк",
+      "en": "Tomorrow morning I will go to the bank",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_073.mp3"
+    },
+    {
+      "id": "s_074",
+      "ka": "საღამოს კაფეში შევხვდებით",
+      "ru": "Вечером встретимся в кафе",
+      "en": "We will meet at the cafe in the evening",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_074.mp3"
+    },
+    {
+      "id": "s_075",
+      "ka": "ახლავე დავრეკავ",
+      "ru": "Я сейчас позвоню",
+      "en": "I will call right now",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_075.mp3"
+    },
+    {
+      "id": "s_076",
+      "ka": "დღეს ორშაბათი არის",
+      "ru": "Сегодня понедельник",
+      "en": "Today is Monday",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_076.mp3"
+    },
+    {
+      "id": "s_077",
+      "ka": "ხვალ პარასკევი იქნება",
+      "ru": "Завтра будет пятница",
+      "en": "Tomorrow will be Friday",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_077.mp3"
+    },
+    {
+      "id": "s_078",
+      "ka": "ვერ მოვალ რადგან ვმუშაობ",
+      "ru": "Не смогу прийти, потому что работаю",
+      "en": "I cannot come because I am working",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_078.mp3"
+    },
+    {
+      "id": "s_079",
+      "ka": "მინდა მაგრამ არ შემიძლია",
+      "ru": "Хочу, но не могу",
+      "en": "I want to, but I cannot",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_079.mp3"
+    },
+    {
+      "id": "s_080",
+      "ka": "მე ხვალ წავალ თუ არ წვიმს",
+      "ru": "Завтра пойду, если не будет дождя",
+      "en": "I will go tomorrow if it does not rain",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_080.mp3"
+    },
+    {
+      "id": "s_081",
+      "ka": "მე მგონი კარგი იდეაა",
+      "ru": "Мне кажется, это хорошая идея",
+      "en": "I think it is a good idea",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_081.mp3"
+    },
+    {
+      "id": "s_082",
+      "ka": "არაუშავს მერე შევხვდებით",
+      "ru": "Ничего страшного, встретимся потом",
+      "en": "No worries, we will meet later",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_082.mp3"
+    },
+    {
+      "id": "s_083",
+      "ka": "მე გვიან მოვალ სახლში",
+      "ru": "Я приду домой поздно",
+      "en": "I will come home late",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_083.mp3"
+    },
+    {
+      "id": "s_084",
+      "ka": "საღამოს ცოტა ცივა",
+      "ru": "Вечером немного холодно",
+      "en": "It is a little cold in the evening",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_084.mp3"
+    },
+    {
+      "id": "s_085",
+      "ka": "ექიმთან უნდა წავიდე",
+      "ru": "Мне нужно пойти к врачу",
+      "en": "I need to go to the doctor",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_085.mp3"
+    },
+    {
+      "id": "s_086",
+      "ka": "წამალი მჭირდება",
+      "ru": "Мне нужно лекарство",
+      "en": "I need medicine",
+      "source": "sec_4/u4_2/n4_2_1",
+      "file": "audio/sentences/s_086.mp3"
+    },
+    {
+      "id": "s_087",
+      "ka": "გუშინ მე პური ვიყიდე",
+      "ru": "Вчера я купил хлеб",
+      "en": "Yesterday I bought bread",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_087.mp3"
+    },
+    {
+      "id": "s_088",
+      "ka": "გუშინ მე ბათუმში წავედი",
+      "ru": "Вчера я поехал в Батуми",
+      "en": "Yesterday I went to Batumi",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_088.mp3"
+    },
+    {
+      "id": "s_089",
+      "ka": "მე სახლში გვიან მოვედი",
+      "ru": "Я пришёл домой поздно",
+      "en": "I came home late",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_089.mp3"
+    },
+    {
+      "id": "s_090",
+      "ka": "მე ეს უკვე გავაკეთე",
+      "ru": "Я это уже сделал",
+      "en": "I already did this",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_090.mp3"
+    },
+    {
+      "id": "s_091",
+      "ka": "მე მეგობარი ვნახე",
+      "ru": "Я увидел друга",
+      "en": "I saw a friend",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_091.mp3"
+    },
+    {
+      "id": "s_092",
+      "ka": "მე სიმართლე ვთქვი",
+      "ru": "Я сказал правду",
+      "en": "I told the truth",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_092.mp3"
+    },
+    {
+      "id": "s_093",
+      "ka": "დილით მე ყავა დავლიე",
+      "ru": "Утром я выпил кофе",
+      "en": "In the morning I drank coffee",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_093.mp3"
+    },
+    {
+      "id": "s_094",
+      "ka": "მე ხაჭაპური ვჭამე",
+      "ru": "Я съел хачапури",
+      "en": "I ate khachapuri",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_094.mp3"
+    },
+    {
+      "id": "s_095",
+      "ka": "მე წიგნი წავიკითხე",
+      "ru": "Я прочитал книгу",
+      "en": "I read the book",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_095.mp3"
+    },
+    {
+      "id": "s_096",
+      "ka": "გუშინ კარგი დღე იყო",
+      "ru": "Вчера был хороший день",
+      "en": "Yesterday was a good day",
+      "source": "sec_5/u5_1/n5_1_1",
+      "file": "audio/sentences/s_096.mp3"
+    },
+    {
+      "id": "s_097",
+      "ka": "ნინომ წიგნი იყიდა",
+      "ru": "Нино купила книгу",
+      "en": "Nino bought a book",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_097.mp3"
+    },
+    {
+      "id": "s_098",
+      "ka": "გიორგიმ ყავა გააკეთა",
+      "ru": "Гиорги приготовил кофе",
+      "en": "Giorgi made coffee",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_098.mp3"
+    },
+    {
+      "id": "s_099",
+      "ka": "მეგობარმა ფილმი ნახა",
+      "ru": "Друг посмотрел фильм",
+      "en": "My friend watched a movie",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_099.mp3"
+    },
+    {
+      "id": "s_100",
+      "ka": "დედამ ხაჭაპური გააკეთა",
+      "ru": "Мама приготовила хачапури",
+      "en": "Mom made khachapuri",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_100.mp3"
+    },
+    {
+      "id": "s_101",
+      "ka": "მამამ წერილი დაწერა",
+      "ru": "Папа написал письмо",
+      "en": "Dad wrote a letter",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_101.mp3"
+    },
+    {
+      "id": "s_102",
+      "ka": "მან კარგი სიტყვა თქვა",
+      "ru": "Он/она сказал(а) хорошее слово",
+      "en": "He/she said a good word",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_102.mp3"
+    },
+    {
+      "id": "s_103",
+      "ka": "მე გუშინ სახლში ვიყავი",
+      "ru": "Я вчера был дома",
+      "en": "I was at home yesterday",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_103.mp3"
+    },
+    {
+      "id": "s_104",
+      "ka": "გუშინ მეგობართან მივედი",
+      "ru": "Вчера я пришёл к другу",
+      "en": "Yesterday I visited my friend",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_104.mp3"
+    },
+    {
+      "id": "s_105",
+      "ka": "ჩვენ ბევრი ვიმუშავეთ",
+      "ru": "Мы много поработали",
+      "en": "We worked a lot",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_105.mp3"
+    },
+    {
+      "id": "s_106",
+      "ka": "მე ეს დავწერე",
+      "ru": "Я это написал(а)",
+      "en": "I wrote this",
+      "source": "sec_5/u5_2/n5_2_1",
+      "file": "audio/sentences/s_106.mp3"
+    },
+    {
+      "id": "dlg_001",
+      "ka": "გამარჯობა",
+      "ru": "Здравствуйте!",
+      "en": "Hello!",
+      "source": "dialogue/dlg_intro",
+      "file": "audio/sentences/dlg_001.mp3"
+    },
+    {
+      "id": "dlg_002",
+      "ka": "როგორ ხარ?",
+      "ru": "Как дела?",
+      "en": "How are you?",
+      "source": "dialogue/dlg_intro",
+      "file": "audio/sentences/dlg_002.mp3"
+    },
+    {
+      "id": "dlg_003",
+      "ka": "კარგად, მადლობა",
+      "ru": "Хорошо, спасибо",
+      "en": "Good, thanks",
+      "source": "dialogue/dlg_intro/opt",
+      "file": "audio/sentences/dlg_003.mp3"
+    },
+    {
+      "id": "dlg_004",
+      "ka": "ნახვამდის",
+      "ru": "До свидания",
+      "en": "Goodbye",
+      "source": "dialogue/dlg_intro/opt",
+      "file": "audio/sentences/dlg_004.mp3"
+    },
+    {
+      "id": "dlg_005",
+      "ka": "დიახ, მე სტუდენტი ვარ",
+      "ru": "Да, я студент",
+      "en": "Yes, I am a student",
+      "source": "dialogue/dlg_intro/opt",
+      "file": "audio/sentences/dlg_005.mp3"
+    },
+    {
+      "id": "dlg_006",
+      "ka": "სად არის კაფე?",
+      "ru": "Где кафе?",
+      "en": "Where is the cafe?",
+      "source": "dialogue/dlg_intro/opt",
+      "file": "audio/sentences/dlg_006.mp3"
+    },
+    {
+      "id": "dlg_007",
+      "ka": "არა, კარგი ქალაქია",
+      "ru": "Нет, хороший город",
+      "en": "No, good city",
+      "source": "dialogue/dlg_intro/opt",
+      "file": "audio/sentences/dlg_007.mp3"
+    },
+    {
+      "id": "dlg_008",
+      "ka": "ძალიან კარგი",
+      "ru": "Очень хорошо!",
+      "en": "Very good!",
+      "source": "dialogue/dlg_intro",
+      "file": "audio/sentences/dlg_008.mp3"
+    },
+    {
+      "id": "dlg_009",
+      "ka": "ბოდიში",
+      "ru": "Извините!",
+      "en": "Excuse me!",
+      "source": "dialogue/dlg_pharmacy",
+      "file": "audio/sentences/dlg_009.mp3"
+    },
+    {
+      "id": "dlg_010",
+      "ka": "აფთიაქი იქ არის",
+      "ru": "Аптека там",
+      "en": "The pharmacy is there",
+      "source": "dialogue/dlg_pharmacy/opt",
+      "file": "audio/sentences/dlg_010.mp3"
+    },
+    {
+      "id": "dlg_011",
+      "ka": "მე ექიმი ვარ",
+      "ru": "Я врач",
+      "en": "I am a doctor",
+      "source": "dialogue/dlg_pharmacy/opt",
+      "file": "audio/sentences/dlg_011.mp3"
+    },
+    {
+      "id": "dlg_012",
+      "ka": "ეს ბანკი არის?",
+      "ru": "Это банк?",
+      "en": "Is this the bank?",
+      "source": "dialogue/dlg_pharmacy",
+      "file": "audio/sentences/dlg_012.mp3"
+    },
+    {
+      "id": "dlg_013",
+      "ka": "არა, ეს მაღაზია არის",
+      "ru": "Нет, это магазин",
+      "en": "No, this is a shop",
+      "source": "dialogue/dlg_pharmacy/opt",
+      "file": "audio/sentences/dlg_013.mp3"
+    },
+    {
+      "id": "dlg_014",
+      "ka": "მადლობა, ნახვამდის",
+      "ru": "Спасибо, до свидания!",
+      "en": "Thanks, goodbye!",
+      "source": "dialogue/dlg_pharmacy",
+      "file": "audio/sentences/dlg_014.mp3"
+    },
+    {
+      "id": "dlg_015",
+      "ka": "გამარჯობა, რა გინდათ?",
+      "ru": "Здравствуйте, что вы хотите?",
+      "en": "Hello, what would you like?",
+      "source": "dialogue/dlg_cafe",
+      "file": "audio/sentences/dlg_015.mp3"
+    },
+    {
+      "id": "dlg_016",
+      "ka": "ყავა თუ ჩაი?",
+      "ru": "Кофе или чай?",
+      "en": "Coffee or tea?",
+      "source": "dialogue/dlg_cafe",
+      "file": "audio/sentences/dlg_016.mp3"
+    },
+    {
+      "id": "dlg_017",
+      "ka": "ერთი ყავა რძით, თუ შეიძლება",
+      "ru": "Один кофе с молоком, пожалуйста",
+      "en": "One coffee with milk, please",
+      "source": "dialogue/dlg_cafe/opt",
+      "file": "audio/sentences/dlg_017.mp3"
+    },
+    {
+      "id": "dlg_018",
+      "ka": "კიდევ რამე?",
+      "ru": "Что-нибудь ещё?",
+      "en": "Anything else?",
+      "source": "dialogue/dlg_cafe",
+      "file": "audio/sentences/dlg_018.mp3"
+    },
+    {
+      "id": "dlg_019",
+      "ka": "დიახ, ერთი ხაჭაპური და ანგარიში",
+      "ru": "Да, один хачапури и счёт",
+      "en": "Yes, one khachapuri and the bill",
+      "source": "dialogue/dlg_cafe/opt",
+      "file": "audio/sentences/dlg_019.mp3"
+    },
+    {
+      "id": "dlg_020",
+      "ka": "სად არის ბანკი?",
+      "ru": "Где банк?",
+      "en": "Where is the bank?",
+      "source": "dialogue/dlg_cafe/opt",
+      "file": "audio/sentences/dlg_020.mp3"
+    },
+    {
+      "id": "dlg_021",
+      "ka": "ბარათით თუ ნაღდით?",
+      "ru": "Картой или наличными?",
+      "en": "By card or cash?",
+      "source": "dialogue/dlg_cafe",
+      "file": "audio/sentences/dlg_021.mp3"
+    },
+    {
+      "id": "dlg_022",
+      "ka": "ბარათით, გთხოვ",
+      "ru": "Картой, пожалуйста",
+      "en": "By card, please",
+      "source": "dialogue/dlg_cafe/opt",
+      "file": "audio/sentences/dlg_022.mp3"
+    },
+    {
+      "id": "dlg_023",
+      "ka": "ხვალ დილით",
+      "ru": "Завтра утром",
+      "en": "Tomorrow morning",
+      "source": "dialogue/dlg_cafe/opt",
+      "file": "audio/sentences/dlg_023.mp3"
+    },
+    {
+      "id": "dlg_024",
+      "ka": "მადლობა!",
+      "ru": "Спасибо!",
+      "en": "Thank you!",
+      "source": "dialogue/dlg_cafe",
+      "file": "audio/sentences/dlg_024.mp3"
+    },
+    {
+      "id": "dlg_025",
+      "ka": "გამარჯობა, რა გინდა?",
+      "ru": "Привет, что нужно?",
+      "en": "Hi, what would you like?",
+      "source": "dialogue/dlg_market",
+      "file": "audio/sentences/dlg_025.mp3"
+    },
+    {
+      "id": "dlg_026",
+      "ka": "რამდენი კილოგრამი?",
+      "ru": "Сколько килограммов?",
+      "en": "How many kilograms?",
+      "source": "dialogue/dlg_market",
+      "file": "audio/sentences/dlg_026.mp3"
+    },
+    {
+      "id": "dlg_027",
+      "ka": "ერთი კილოგრამი, ეს რამდენი ღირს?",
+      "ru": "Один килограмм, сколько это стоит?",
+      "en": "One kilogram, how much is it?",
+      "source": "dialogue/dlg_market/opt",
+      "file": "audio/sentences/dlg_027.mp3"
+    },
+    {
+      "id": "dlg_028",
+      "ka": "პაკეტი გინდა?",
+      "ru": "Пакет нужен?",
+      "en": "Do you need a bag?",
+      "source": "dialogue/dlg_market",
+      "file": "audio/sentences/dlg_028.mp3"
+    },
+    {
+      "id": "dlg_029",
+      "ka": "დიახ, ერთი პაკეტი გთხოვ",
+      "ru": "Да, один пакет, пожалуйста",
+      "en": "Yes, one bag please",
+      "source": "dialogue/dlg_market/opt",
+      "file": "audio/sentences/dlg_029.mp3"
+    },
+    {
+      "id": "dlg_030",
+      "ka": "არა, გვიან მოვალ",
+      "ru": "Нет, приду поздно",
+      "en": "No, I will come late",
+      "source": "dialogue/dlg_market/opt",
+      "file": "audio/sentences/dlg_030.mp3"
+    },
+    {
+      "id": "dlg_031",
+      "ka": "აი ხურდა, მადლობა",
+      "ru": "Вот сдача, спасибо!",
+      "en": "Here is the change, thanks!",
+      "source": "dialogue/dlg_market",
+      "file": "audio/sentences/dlg_031.mp3"
+    },
+    {
+      "id": "dlg_032",
+      "ka": "სად მივდივართ?",
+      "ru": "Куда едем?",
+      "en": "Where are we going?",
+      "source": "dialogue/dlg_taxi",
+      "file": "audio/sentences/dlg_032.mp3"
+    },
+    {
+      "id": "dlg_033",
+      "ka": "პირდაპირ წავიდე?",
+      "ru": "Ехать прямо?",
+      "en": "Should I go straight?",
+      "source": "dialogue/dlg_taxi",
+      "file": "audio/sentences/dlg_033.mp3"
+    },
+    {
+      "id": "dlg_034",
+      "ka": "ერთი ჩაი უშაქრო",
+      "ru": "Один чай без сахара",
+      "en": "One tea without sugar",
+      "source": "dialogue/dlg_taxi/opt",
+      "file": "audio/sentences/dlg_034.mp3"
+    },
+    {
+      "id": "dlg_035",
+      "ka": "გუშინ ბათუმში წავედი",
+      "ru": "Вчера я поехал в Батуми",
+      "en": "Yesterday I went to Batumi",
+      "source": "dialogue/dlg_taxi/opt",
+      "file": "audio/sentences/dlg_035.mp3"
+    },
+    {
+      "id": "dlg_036",
+      "ka": "აქ გავაჩერო?",
+      "ru": "Здесь остановиться?",
+      "en": "Should I stop here?",
+      "source": "dialogue/dlg_taxi",
+      "file": "audio/sentences/dlg_036.mp3"
+    },
+    {
+      "id": "dlg_037",
+      "ka": "დიახ, აქ მარცხნივ გააჩერე",
+      "ru": "Да, останови здесь слева",
+      "en": "Yes, stop here on the left",
+      "source": "dialogue/dlg_taxi/opt",
+      "file": "audio/sentences/dlg_037.mp3"
+    },
+    {
+      "id": "dlg_038",
+      "ka": "კარგი, მადლობა",
+      "ru": "Хорошо, спасибо!",
+      "en": "Okay, thank you!",
+      "source": "dialogue/dlg_taxi",
+      "file": "audio/sentences/dlg_038.mp3"
+    },
+    {
+      "id": "dlg_039",
+      "ka": "გამარჯობა, ყველაფერი კარგია?",
+      "ru": "Привет, всё хорошо?",
+      "en": "Hi, is everything okay?",
+      "source": "dialogue/dlg_flat",
+      "file": "audio/sentences/dlg_039.mp3"
+    },
+    {
+      "id": "dlg_040",
+      "ka": "რა მოხდა?",
+      "ru": "Что случилось?",
+      "en": "What happened?",
+      "source": "dialogue/dlg_flat",
+      "file": "audio/sentences/dlg_040.mp3"
+    },
+    {
+      "id": "dlg_041",
+      "ka": "ინტერნეტი გაფუჭდა და ლიფტი არ მუშაობს",
+      "ru": "Интернет сломался и лифт не работает",
+      "en": "The internet broke and the elevator is not working",
+      "source": "dialogue/dlg_flat/opt",
+      "file": "audio/sentences/dlg_041.mp3"
+    },
+    {
+      "id": "dlg_042",
+      "ka": "მე ხინკალი ვჭამე",
+      "ru": "Я съел хинкали",
+      "en": "I ate khinkali",
+      "source": "dialogue/dlg_flat/opt",
+      "file": "audio/sentences/dlg_042.mp3"
+    },
+    {
+      "id": "dlg_043",
+      "ka": "გასაღები გაქვს?",
+      "ru": "У тебя есть ключ?",
+      "en": "Do you have the key?",
+      "source": "dialogue/dlg_flat",
+      "file": "audio/sentences/dlg_043.mp3"
+    },
+    {
+      "id": "dlg_044",
+      "ka": "დიახ, გასაღები მაქვს",
+      "ru": "Да, ключ у меня есть",
+      "en": "Yes, I have the key",
+      "source": "dialogue/dlg_flat/opt",
+      "file": "audio/sentences/dlg_044.mp3"
+    },
+    {
+      "id": "dlg_045",
+      "ka": "მეგობარი მყავს",
+      "ru": "У меня есть друг",
+      "en": "I have a friend",
+      "source": "dialogue/dlg_flat/opt",
+      "file": "audio/sentences/dlg_045.mp3"
+    },
+    {
+      "id": "dlg_046",
+      "ka": "არაუშავს, ახლავე დავრეკავ",
+      "ru": "Ничего, сейчас позвоню!",
+      "en": "No worries, I will call right now!",
+      "source": "dialogue/dlg_flat",
+      "file": "audio/sentences/dlg_046.mp3"
+    },
+    {
+      "id": "dlg_047",
+      "ka": "გამარჯობა, შემიძლია დაგეხმაროთ?",
+      "ru": "Здравствуйте, могу помочь?",
+      "en": "Hello, can I help you?",
+      "source": "dialogue/dlg_doctor",
+      "file": "audio/sentences/dlg_047.mp3"
+    },
+    {
+      "id": "dlg_048",
+      "ka": "რა გტკივათ?",
+      "ru": "Что у вас болит?",
+      "en": "What hurts?",
+      "source": "dialogue/dlg_doctor",
+      "file": "audio/sentences/dlg_048.mp3"
+    },
+    {
+      "id": "dlg_049",
+      "ka": "მე თავი მტკივა და ძალიან მცივა",
+      "ru": "У меня болит голова и мне очень холодно",
+      "en": "I have a headache and I feel very cold",
+      "source": "dialogue/dlg_doctor/opt",
+      "file": "audio/sentences/dlg_049.mp3"
+    },
+    {
+      "id": "dlg_050",
+      "ka": "რეცეპტი გაქვთ?",
+      "ru": "У вас есть рецепт?",
+      "en": "Do you have a prescription?",
+      "source": "dialogue/dlg_doctor",
+      "file": "audio/sentences/dlg_050.mp3"
+    },
+    {
+      "id": "dlg_051",
+      "ka": "არა, მაგრამ წამალი მჭირდება",
+      "ru": "Нет, но мне нужно лекарство",
+      "en": "No, but I need medicine",
+      "source": "dialogue/dlg_doctor/opt",
+      "file": "audio/sentences/dlg_051.mp3"
+    },
+    {
+      "id": "dlg_052",
+      "ka": "კარგი, აი ეს წამალი",
+      "ru": "Хорошо, вот это лекарство.",
+      "en": "Okay, here is the medicine.",
+      "source": "dialogue/dlg_doctor",
+      "file": "audio/sentences/dlg_052.mp3"
+    },
+    {
+      "id": "dlg_053",
+      "ka": "გუშინ სად იყავი?",
+      "ru": "Где ты был вчера?",
+      "en": "Where were you yesterday?",
+      "source": "dialogue/dlg_yesterday",
+      "file": "audio/sentences/dlg_053.mp3"
+    },
+    {
+      "id": "dlg_054",
+      "ka": "რა გააკეთე გუშინ?",
+      "ru": "Что ты делал вчера?",
+      "en": "What did you do yesterday?",
+      "source": "dialogue/dlg_yesterday",
+      "file": "audio/sentences/dlg_054.mp3"
+    },
+    {
+      "id": "dlg_055",
+      "ka": "მეგობარი ვნახე და პური ვიყიდე",
+      "ru": "Увиделся с другом и купил хлеб",
+      "en": "I saw a friend and bought bread",
+      "source": "dialogue/dlg_yesterday/opt",
+      "file": "audio/sentences/dlg_055.mp3"
+    },
+    {
+      "id": "dlg_056",
+      "ka": "მე ბარათით გადავიხდი",
+      "ru": "Я оплачу картой",
+      "en": "I will pay by card",
+      "source": "dialogue/dlg_yesterday/opt",
+      "file": "audio/sentences/dlg_056.mp3"
+    },
+    {
+      "id": "dlg_057",
+      "ka": "ხვალ საღამოს შევხვდებით?",
+      "ru": "Встретимся завтра вечером?",
+      "en": "Shall we meet tomorrow evening?",
+      "source": "dialogue/dlg_yesterday",
+      "file": "audio/sentences/dlg_057.mp3"
+    },
+    {
+      "id": "dlg_058",
+      "ka": "დიახ, საღამოს კაფეში შევხვდებით",
+      "ru": "Да, вечером встретимся в кафе",
+      "en": "Yes, let’s meet at the cafe in the evening",
+      "source": "dialogue/dlg_yesterday/opt",
+      "file": "audio/sentences/dlg_058.mp3"
+    },
+    {
+      "id": "dlg_059",
+      "ka": "ძალიან კარგი, ნახვამდის!",
+      "ru": "Отлично, до встречи!",
+      "en": "Great, see you!",
+      "source": "dialogue/dlg_yesterday",
+      "file": "audio/sentences/dlg_059.mp3"
+    }
+  ]
+}
