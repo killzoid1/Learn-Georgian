@@ -283,10 +283,6 @@ function renderBuildWordTask(container, task, done) {
         if (item.used || finished || placed.length >= chars.length) return;
         item.used = true;
         placed.push(item);
-        const target = chars[placed.length - 1];
-        if (item.ch !== target) {
-          mistakes += 1;
-        }
         if (placed.length === chars.length) {
           const answer = placed.map(p => p.ch).join('');
           if (answer === w.ka) {
