@@ -78,7 +78,9 @@ function renderAlphaQuizTask(container, task, done) {
   speakLetter(target.ch);
 
   const optsEl = document.getElementById('sqOpts');
+  const allowRetryUntilCorrect = !(typeof SessionEngine !== 'undefined' && SessionEngine.active?.isExam);
   let answered = false;
+  let hadMistake = false;
   options.forEach(opt => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -89,15 +91,28 @@ function renderAlphaQuizTask(container, task, done) {
       ? `<span>${escapeHtml(opt.ru)}</span><span class="text-[11px] font-medium text-[#8a7e73] mt-0.5">[${escapeHtml(opt.ipa)}]</span>`
       : escapeHtml(opt.ch);
     btn.onclick = () => {
-      if (answered) return;
+      if (answered || btn.disabled) return;
+      const isRight = opt.ch === target.ch;
+      if (!isRight && allowRetryUntilCorrect) {
+        if (!hadMistake) {
+          hadMistake = true;
+          recordLetterResult(target.ch, 'quiz', false);
+        }
+        btn.disabled = true;
+        btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-65');
+        playChime('err');
+        return;
+      }
       answered = true;
-      const ok = opt.ch === target.ch;
-      recordLetterResult(target.ch, 'quiz', ok);
-      btn.classList.add(ok ? '!border-emerald-500' : 'shake', ok ? '!bg-emerald-50' : '!bg-red-50');
+      const ok = isRight && !hadMistake;
+      if (!hadMistake) recordLetterResult(target.ch, 'quiz', isRight);
+      btn.classList.add(isRight ? '!border-emerald-500' : 'shake', isRight ? '!bg-emerald-50' : '!bg-red-50');
       speakLetter(target.ch);
       done(ok, ok
         ? `Верно! <span class="ka font-bold">${escapeHtml(target.ch)}</span> = «${escapeHtml(target.ru)}» (${escapeHtml(target.name)})`
-        : `Это <span class="ka font-bold">${escapeHtml(target.ch)}</span> — «${escapeHtml(target.ru)}». ${escapeHtml(target.tip)}`
+        : (isRight
+            ? `Нашёл правильно! <span class="ka font-bold">${escapeHtml(target.ch)}</span> = «${escapeHtml(target.ru)}» — вернёмся в конце урока.`
+            : `Это <span class="ka font-bold">${escapeHtml(target.ch)}</span> — «${escapeHtml(target.ru)}». ${escapeHtml(target.tip)}`)
       );
     };
     optsEl.appendChild(btn);
@@ -122,23 +137,41 @@ function renderReadTrapsTask(container, task, done) {
   `;
 
   const optsEl = document.getElementById('rtOpts');
+  const allowRetryUntilCorrect = !(typeof SessionEngine !== 'undefined' && SessionEngine.active?.isExam);
   let answered = false;
+  let hadMistake = false;
   options.forEach(opt => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'py-3.5 px-4 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] font-bold text-base transition';
     btn.textContent = opt;
     btn.onclick = () => {
-      if (answered) return;
+      if (answered || btn.disabled) return;
+      const isRight = opt === correct;
+      if (!isRight && allowRetryUntilCorrect) {
+        if (!hadMistake) {
+          hadMistake = true;
+          [...new Set([...w.ka])].forEach(ch => recordLetterResult(ch, 'read', false));
+          recordWordResult(w.ka, false);
+        }
+        btn.disabled = true;
+        btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-65');
+        playChime('err');
+        return;
+      }
       answered = true;
-      const ok = opt === correct;
-      [...new Set([...w.ka])].forEach(ch => recordLetterResult(ch, 'read', ok));
-      recordWordResult(w.ka, ok);
-      btn.classList.add(ok ? '!border-emerald-500' : 'shake', ok ? '!bg-emerald-50' : '!bg-red-50');
+      const ok = isRight && !hadMistake;
+      if (!hadMistake) {
+        [...new Set([...w.ka])].forEach(ch => recordLetterResult(ch, 'read', isRight));
+        recordWordResult(w.ka, isRight);
+      }
+      btn.classList.add(isRight ? '!border-emerald-500' : 'shake', isRight ? '!bg-emerald-50' : '!bg-red-50');
       speakWord(w.ka);
       done(ok, ok
         ? `Точно! <span class="ka font-bold">${escapeHtml(w.ka)}</span> = <b>${escapeHtml(correct)}</b> («${escapeHtml(w.ru)}»)`
-        : `Правильно: <span class="ka font-bold">${escapeHtml(w.ka)}</span> → <b>${escapeHtml(correct)}</b> («${escapeHtml(w.ru)}»)`
+        : (isRight
+            ? `Верно! <span class="ka font-bold">${escapeHtml(w.ka)}</span> = <b>${escapeHtml(correct)}</b> («${escapeHtml(w.ru)}») — вернёмся в конце урока.`
+            : `Правильно: <span class="ka font-bold">${escapeHtml(w.ka)}</span> → <b>${escapeHtml(correct)}</b> («${escapeHtml(w.ru)}»)`)
       );
     };
     optsEl.appendChild(btn);
@@ -176,8 +209,8 @@ function renderBuildWordTask(container, task, done) {
         </div>
         <p class="text-xs text-[#6b6158] mt-1.5">${hints ? `Звуки: ${escapeHtml(chars.map(c => LETTER_MAP[c]?.ru || c).join(' • '))}` : 'Режим испытания: подсказки скрыты'}</p>
       </div>
-      <div id="bwSlots" class="flex flex-wrap gap-2 justify-center min-h-[68px] p-3 rounded-2xl sub-surface border border-dashed"></div>
-      <div class="text-[11px] text-center text-[#6b6158]">${speakTiles ? '1 тап — послушать букву • 2 тапа — вставить' : 'Нажми на букву, чтобы вставить (без озвучки чипа)'}</div>
+      <div id="bwSlots" class="flex flex-wrap gap-2 justify-center min-h-[68px] p-3 rounded-2xl sub-surface border border-dashed cursor-pointer"></div>
+      <div class="text-[11px] text-center text-[#6b6158]">${speakTiles ? '1 тап — послушать и вставить • тап по букве в слове или по пустому месту — вернуть' : '1 тап — вставить • тап по букве в слове или по пустому месту — вернуть'}</div>
       <div id="bwPool" class="flex flex-wrap gap-2 justify-center"></div>
     </div>
   `;
@@ -186,22 +219,55 @@ function renderBuildWordTask(container, task, done) {
   document.getElementById('bwSlow').onclick = () => speakWord(w.ka, 0.75);
   speakWord(w.ka);
 
-  let lastId = null, lastTime = 0, mistakes = 0, finished = false;
+  let mistakes = 0, finished = false;
+  const slotsContainer = document.getElementById('bwSlots');
+  slotsContainer.onclick = (e) => {
+    if (finished || e.target !== slotsContainer || !placed.length) return;
+    const removed = placed.pop();
+    removed.used = false;
+    playChime('tap');
+    render();
+  };
+
   const render = () => {
     const slotsEl = document.getElementById('bwSlots');
     const poolEl = document.getElementById('bwPool');
     slotsEl.innerHTML = '';
     chars.forEach((ch, i) => {
       const info = LETTER_MAP[ch];
-      const box = document.createElement('div');
-      if (placed[i]) {
-        box.className = `pop-in w-13 h-15 min-w-[52px] min-h-[60px] px-2 rounded-2xl border-2 flex flex-col items-center justify-center ${catClass(info.cat)}`;
-        box.innerHTML = `<span class="ka text-2xl font-bold leading-none">${escapeHtml(placed[i])}</span><span class="text-[10px] font-bold mt-0.5">${escapeHtml(info.ru)}</span>`;
+      const entry = placed[i];
+      if (entry) {
+        const entryInfo = LETTER_MAP[entry.ch] || info;
+        const box = document.createElement('button');
+        box.type = 'button';
+        box.title = 'Нажми, чтобы вернуть букву';
+        box.className = `pop-in w-13 h-15 min-w-[52px] min-h-[60px] px-2 rounded-2xl border-2 flex flex-col items-center justify-center cursor-pointer transition hover:opacity-85 ${catClass(entryInfo.cat)}`;
+        box.innerHTML = `<span class="ka text-2xl font-bold leading-none">${escapeHtml(entry.ch)}</span><span class="text-[10px] font-bold mt-0.5">${escapeHtml(hints ? entryInfo.ru : '')}</span>`;
+        box.onclick = (ev) => {
+          ev.stopPropagation();
+          if (finished) return;
+          placed.splice(i, 1);
+          entry.used = false;
+          playChime('tap');
+          render();
+        };
+        slotsEl.appendChild(box);
       } else {
-        box.className = 'min-w-[52px] min-h-[60px] px-2 rounded-2xl border-2 border-dashed border-[#cfc6bc] bg-white flex items-center justify-center text-[#a3978c] text-xs font-bold';
+        const box = document.createElement('button');
+        box.type = 'button';
+        box.title = 'Нажми, чтобы убрать последнюю букву';
+        box.className = 'min-w-[52px] min-h-[60px] px-2 rounded-2xl border-2 border-dashed border-[#cfc6bc] bg-white flex items-center justify-center text-[#a3978c] text-xs font-bold cursor-pointer';
         box.textContent = hints ? info.ru : String(i + 1);
+        box.onclick = (ev) => {
+          ev.stopPropagation();
+          if (finished || !placed.length) return;
+          const removed = placed.pop();
+          removed.used = false;
+          playChime('tap');
+          render();
+        };
+        slotsEl.appendChild(box);
       }
-      slotsEl.appendChild(box);
     });
 
     poolEl.innerHTML = '';
@@ -214,42 +280,38 @@ function renderBuildWordTask(container, task, done) {
         : 'w-14 h-14 rounded-2xl border-2 border-[#e0d8cf] bg-white hover:border-[#b83227] shadow-sm ka text-2xl font-bold transition';
       btn.textContent = item.ch;
       btn.onclick = () => {
-        if (item.used || finished) return;
-        const now = Date.now();
-        const shouldInsert = !speakTiles || (lastId === item.id && (now - lastTime) < 380);
-        if (shouldInsert) {
-          lastId = null; lastTime = 0;
-          const target = chars[placed.length];
-          if (item.ch === target) {
-            item.used = true;
-            placed.push(item.ch);
-            if (placed.length === chars.length) {
-              finished = true;
-              const ok = mistakes === 0;
-              [...new Set(chars)].forEach(c => recordLetterResult(c, 'read', ok));
-              recordWordResult(w.ka, ok);
-              speakWord(w.ka);
-              render();
-              done(ok, ok
-                ? `Отлично! <span class="ka font-bold">${escapeHtml(w.ka)}</span> (${escapeHtml(transliterateKa(w.ka))})`
-                : `Собрано: <span class="ka font-bold">${escapeHtml(w.ka)}</span> — попробуем без ошибок в конце!`
-              );
-              return;
-            }
-            if (speakTiles) speakLetter(item.ch);
-            render();
-          } else {
-            mistakes += 1;
-            playChime('err');
-            btn.classList.add('shake', '!border-red-400', '!bg-red-50');
-            setTimeout(() => btn.classList.remove('shake', '!border-red-400', '!bg-red-50'), 320);
-          }
-        } else {
-          lastId = item.id; lastTime = now;
-          speakLetter(item.ch);
-          btn.classList.add('playing', '!border-[#b83227]');
-          setTimeout(() => btn.classList.remove('playing', '!border-[#b83227]'), 420);
+        if (item.used || finished || placed.length >= chars.length) return;
+        item.used = true;
+        placed.push(item);
+        const target = chars[placed.length - 1];
+        if (item.ch !== target) {
+          mistakes += 1;
         }
+        if (placed.length === chars.length) {
+          const answer = placed.map(p => p.ch).join('');
+          if (answer === w.ka) {
+            finished = true;
+            const ok = mistakes === 0;
+            [...new Set(chars)].forEach(c => recordLetterResult(c, 'read', ok));
+            recordWordResult(w.ka, ok);
+            speakWord(w.ka);
+            render();
+            done(ok, ok
+              ? `Отлично! <span class="ka font-bold">${escapeHtml(w.ka)}</span> (${escapeHtml(transliterateKa(w.ka))})`
+              : `Собрано: <span class="ka font-bold">${escapeHtml(w.ka)}</span> — попробуем без ошибок в конце!`
+            );
+            return;
+          }
+          mistakes += 1;
+          playChime('err');
+          render();
+          slotsEl.classList.add('shake');
+          setTimeout(() => slotsEl.classList.remove('shake'), 260);
+          return;
+        }
+        if (speakTiles) speakLetter(item.ch);
+        else playChime('tap');
+        render();
       };
       poolEl.appendChild(btn);
     });
@@ -387,7 +449,9 @@ function renderPairListenTask(container, task, done) {
   speakLetter(targetCh, 1);
 
   const optsEl = document.getElementById('plOpts');
+  const allowRetryUntilCorrect = !(typeof SessionEngine !== 'undefined' && SessionEngine.active?.isExam);
   let answered = false;
+  let hadMistake = false;
   shuffle([info, other]).forEach(opt => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -398,14 +462,27 @@ function renderPairListenTask(container, task, done) {
       <span class="text-[11px] text-[#6b6158]">${escapeHtml(opt.pairRole || '')}</span>
     `;
     btn.onclick = () => {
-      if (answered) return;
+      if (answered || btn.disabled) return;
+      const isRight = opt.ch === targetCh;
+      if (!isRight && allowRetryUntilCorrect) {
+        if (!hadMistake) {
+          hadMistake = true;
+          recordLetterResult(targetCh, 'dictation', false);
+        }
+        btn.disabled = true;
+        btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-65');
+        playChime('err');
+        return;
+      }
       answered = true;
-      const ok = opt.ch === targetCh;
-      recordLetterResult(targetCh, 'dictation', ok);
-      btn.classList.add(ok ? '!border-emerald-500' : 'shake', ok ? '!bg-emerald-50' : '!bg-red-50');
+      const ok = isRight && !hadMistake;
+      if (!hadMistake) recordLetterResult(targetCh, 'dictation', isRight);
+      btn.classList.add(isRight ? '!border-emerald-500' : 'shake', isRight ? '!bg-emerald-50' : '!bg-red-50');
       done(ok, ok
         ? `Точно! <span class="ka font-bold">${escapeHtml(info.ch)}</span> — ${escapeHtml(info.ru)} (${escapeHtml(info.pairRole)})`
-        : `Это была <span class="ka font-bold">${escapeHtml(info.ch)}</span> — ${escapeHtml(info.ru)} (${escapeHtml(info.pairRole)}). ${escapeHtml(pair.desc)}`
+        : (isRight
+            ? `Верно! <span class="ka font-bold">${escapeHtml(info.ch)}</span> — ${escapeHtml(info.ru)} (${escapeHtml(info.pairRole)}) — вернёмся в конце урока.`
+            : `Это была <span class="ka font-bold">${escapeHtml(info.ch)}</span> — ${escapeHtml(info.ru)} (${escapeHtml(info.pairRole)}). ${escapeHtml(pair.desc)}`)
       );
     };
     optsEl.appendChild(btn);

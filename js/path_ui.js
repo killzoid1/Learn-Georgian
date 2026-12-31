@@ -1,5 +1,26 @@
 // ==================== PATH UI (Stage 1 snake + Gate Exam + Stage 2) ====================
 const chapterExpandOverrides = {};
+let pendingPathScrollId = null;
+
+function isAlphaChapterFullyDone(ch) {
+  if (!ch || !ch.nodes.length) return false;
+  const nodesDone = ch.nodes.every(n => !!state.pathProgress[n.id]);
+  const reviewDone = !ch.reviewId || !!state.pathProgress[ch.reviewId];
+  return nodesDone && reviewDone;
+}
+
+function handleAlphaChapterAdvance(alpha, ch) {
+  if (!ch || !isAlphaChapterFullyDone(ch)) return;
+  const idx = alpha.chapters.findIndex(c => c.id === ch.id);
+  chapterExpandOverrides[ch.id] = false;
+  const nextCh = alpha.chapters[idx + 1];
+  if (nextCh) {
+    chapterExpandOverrides[nextCh.id] = true;
+    pendingPathScrollId = `chapter-card-${nextCh.id}`;
+  } else {
+    pendingPathScrollId = 'gateExamCard';
+  }
+}
 
 function renderPathUI() {
   const root = document.getElementById('pathRoot');
@@ -36,7 +57,7 @@ function renderPathUI() {
   // Stage 1 Chapters (auto-collapse completed & future chapters; active chapter stays expanded)
   const chapterMeta = alpha.chapters.map(ch => {
     const doneNodes = ch.nodes.filter(n => !!state.pathProgress[n.id]).length;
-    const isDone = ch.nodes.length > 0 && doneNodes === ch.nodes.length;
+    const isDone = isAlphaChapterFullyDone(ch);
     return { doneNodes, totalNodes: ch.nodes.length, isDone };
   });
   const activeChIdx = chapterMeta.findIndex(m => !m.isDone);
@@ -58,7 +79,7 @@ function renderPathUI() {
           : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f5f1ec] text-[#6b6158]">${isExpanded ? 'Открыта' : 'Свёрнута'} • ${meta.doneNodes}/${meta.totalNodes}</span>`);
 
     html += `
-      <div class="card-surface rounded-2xl p-4 sm:p-5 shadow-sm mb-4 ${!isExpanded && !meta.isDone ? 'opacity-90' : ''}">
+      <div id="chapter-card-${escapeHtml(ch.id)}" class="card-surface rounded-2xl p-4 sm:p-5 shadow-sm mb-4 ${!isExpanded && !meta.isDone ? 'opacity-90' : ''}">
         <button type="button" data-toggle-ch="${escapeHtml(ch.id)}" class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isExpanded ? 'pb-3 border-b border-[#f0eae2]' : ''} cursor-pointer">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
@@ -111,7 +132,7 @@ function renderPathUI() {
   // Mastery Gate Exam
   const g = alpha.gate;
   html += `
-    <div class="card-surface rounded-2xl p-5 shadow-sm mb-6 border-2 ${state.stage2Unlocked ? 'border-emerald-400' : 'border-amber-400'}">
+    <div id="gateExamCard" class="card-surface rounded-2xl p-5 shadow-sm mb-6 border-2 ${state.stage2Unlocked ? 'border-emerald-400' : 'border-amber-400'}">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <button type="button" id="gateExamBtn" class="path-node-btn node-gate shrink-0">
@@ -276,6 +297,7 @@ function renderPathUI() {
             bestAcc: Math.max(prev?.bestAcc || 0, res.acc),
             updatedAt: Date.now()
           };
+          handleAlphaChapterAdvance(alpha, ch);
         }
       });
     };
@@ -292,6 +314,8 @@ function renderPathUI() {
         tasks: buildSmartReviewTasks(num),
         onComplete: (res) => {
           state.pathProgress[`rev_ch${num}`] = { status: 'done', stars: res.stars, bestAcc: res.acc, updatedAt: Date.now() };
+          const chObj = alpha.chapters.find(c => c.num === num);
+          handleAlphaChapterAdvance(alpha, chObj);
         }
       });
     };
@@ -400,4 +424,13 @@ function renderPathUI() {
       });
     };
   });
+
+  if (pendingPathScrollId) {
+    const targetId = pendingPathScrollId;
+    pendingPathScrollId = null;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 }

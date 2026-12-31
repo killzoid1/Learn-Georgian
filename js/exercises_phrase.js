@@ -334,6 +334,7 @@ function renderMiniDialogueTask(container, task, done) {
 
   const optsEl = document.getElementById('dlgOpts');
   let answered = false;
+  let hadMistake = false;
   shuffle(line.options).forEach(opt => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -343,13 +344,20 @@ function renderMiniDialogueTask(container, task, done) {
       <div class="text-xs text-[#6b6158]">${escapeHtml(formatBiText(opt.ru, opt.en))}</div>
     `;
     btn.onclick = () => {
-      if (answered) return;
+      if (answered || btn.disabled) return;
+      if (!opt.ok) {
+        hadMistake = true;
+        btn.disabled = true;
+        btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-65');
+        playChime('err');
+        return;
+      }
       answered = true;
-      btn.classList.add(opt.ok ? '!border-emerald-500' : 'shake', opt.ok ? '!bg-emerald-50' : '!bg-red-50');
+      btn.classList.add('!border-emerald-500', '!bg-emerald-50');
       speakSentence(opt);
-      done(opt.ok, opt.ok
+      done(!hadMistake, !hadMistake
         ? `Естественный ответ! <span class="ka font-bold">${escapeHtml(opt.ka)}</span>`
-        : 'Попробуй другой ответ в контексте диалога!'
+        : `Верный ответ! <span class="ka font-bold">${escapeHtml(opt.ka)}</span> — вернёмся к этой реплике в конце.`
       );
     };
     optsEl.appendChild(btn);
