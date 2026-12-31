@@ -1,4 +1,5 @@
-# ქართული v2 — Пошаговый тренажёр грузинского (zero-build)
+# ქართული v2 — Пошаговый тренажёр грузинского (zero-build) https://killzoid1.github.io/Learn-Georgian/
+https://killzoid1.github.io/Learn-Georgian/
 
 Отдельная ветка развития приложения **Learn-Georgian** в стиле Duolingo (оригинальная версия v1 остаётся нетронутой в корневой папке).
 
