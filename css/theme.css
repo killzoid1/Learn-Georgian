@@ -121,6 +121,33 @@ button, a, select, input { touch-action: manipulation; }
   padding-bottom: max(5rem, calc(env(safe-area-inset-bottom) + 3.5rem));
 }
 
+/* Mobile-friendly centered lesson modal (lifted above bottom gesture bar) */
+.session-modal-overlay {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 2.25rem));
+}
+.session-modal-card {
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 639px) {
+  .session-modal-card #sessionBody {
+    min-height: 220px;
+  }
+}
+@media (min-width: 640px) {
+  .session-modal-overlay {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .session-modal-card {
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+}
+
 .safe-popover {
   max-width: min(340px, calc(100vw - 24px));
 }

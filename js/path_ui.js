@@ -55,7 +55,7 @@ function renderPathUI() {
       ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Выполнена</span>`
       : (chIdx === activeChIdx
           ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fdf0ee] text-[#b83227] border border-[#f5d0cb]">Текущая • ${meta.doneNodes}/${meta.totalNodes}</span>`
-          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f5f1ec] text-[#6b6158]">Свёрнута • ${meta.doneNodes}/${meta.totalNodes}</span>`);
+          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f5f1ec] text-[#6b6158]">${isExpanded ? 'Открыта' : 'Свёрнута'} • ${meta.doneNodes}/${meta.totalNodes}</span>`);
 
     html += `
       <div class="card-surface rounded-2xl p-4 sm:p-5 shadow-sm mb-4 ${!isExpanded && !meta.isDone ? 'opacity-90' : ''}">
