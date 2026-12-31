@@ -56,6 +56,7 @@ function switchTab(tab) {
   if (tab === 'builder' && state.bldPool.length === 0) pickBuilderWord(0, true);
   if (tab === 'quiz' && !state.quizCurrent) nextQuizQuestion();
   if (tab === 'alphabet') renderAlphabet();
+  if (tab === 'arena') { initArenaControls(); if (!arenaState.active) nextArenaQuestion(); }
 }
 
 // ==================== FLOATING TRANSLATION & AUDIO POPOVER ====================
@@ -799,6 +800,341 @@ function renderDictionary() {
   });
 }
 
+// ==================== TAB 5: EAR & PAIRS ARENA ====================
+const arenaState = {
+  cat: 'pair',       // 'pair' | 'unique' | 'vowel' | 'easy' | 'all'
+  pairKey: 'all',    // 'all' or e.g. 'კ_ქ'
+  mode: 'ear',       // 'ear' | 'word_gap' | 'traps'
+  streak: 0,
+  ok: 0,
+  total: 0,
+  active: false,
+  controlsBound: false
+};
+
+function updateArenaStatsUI() {
+  const sEl = document.getElementById('arenaStreak');
+  const aEl = document.getElementById('arenaAcc');
+  if (sEl) sEl.textContent = String(arenaState.streak);
+  if (aEl) aEl.textContent = `${arenaState.ok}/${arenaState.total}`;
+}
+
+function syncArenaButtons() {
+  document.querySelectorAll('.arena-cat-btn').forEach(b => {
+    const active = b.dataset.acat === arenaState.cat;
+    b.className = active
+      ? 'arena-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1f1b18] text-white transition'
+      : 'arena-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] transition';
+  });
+  document.querySelectorAll('.arena-mode-btn').forEach(b => {
+    const active = b.dataset.amode === arenaState.mode;
+    b.className = active
+      ? 'arena-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#b83227] text-white transition'
+      : 'arena-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] transition';
+  });
+  const wrap = document.getElementById('arenaPairBarWrap');
+  if (wrap) wrap.classList.toggle('hidden', arenaState.cat !== 'pair');
+  document.querySelectorAll('.arena-pair-btn').forEach(b => {
+    const active = b.dataset.apair === arenaState.pairKey;
+    b.className = active
+      ? 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-[#fff4ed] text-[#c2410c] border-2 border-[#c2410c] transition'
+      : 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-[#4f463f] border border-[#e8e1d9] hover:border-[#c2410c] transition';
+  });
+}
+
+function initArenaControls() {
+  if (arenaState.controlsBound) {
+    syncArenaButtons();
+    return;
+  }
+  arenaState.controlsBound = true;
+
+  const pairBar = document.getElementById('arenaPairBar');
+  if (pairBar) {
+    pairBar.innerHTML = '';
+    const items = [
+      { key: 'all', label: 'Все 5 пар' },
+      ...PAIRS_INFO.map(p => ({ key: `${p.a}_${p.b}`, label: `${p.a} / ${p.b}` }))
+    ];
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.apair = it.key;
+      b.textContent = it.label;
+      b.onclick = () => {
+        playChime('tap');
+        arenaState.pairKey = it.key;
+        syncArenaButtons();
+        nextArenaQuestion();
+      };
+      pairBar.appendChild(b);
+    });
+  }
+
+  document.querySelectorAll('.arena-cat-btn').forEach(b => {
+    b.onclick = () => {
+      playChime('tap');
+      arenaState.cat = b.dataset.acat;
+      if (arenaState.cat !== 'pair') arenaState.pairKey = 'all';
+      syncArenaButtons();
+      nextArenaQuestion();
+    };
+  });
+
+  document.querySelectorAll('.arena-mode-btn').forEach(b => {
+    b.onclick = () => {
+      playChime('tap');
+      arenaState.mode = b.dataset.amode;
+      syncArenaButtons();
+      nextArenaQuestion();
+    };
+  });
+
+  syncArenaButtons();
+  updateArenaStatsUI();
+}
+
+function getArenaLetters() {
+  if (arenaState.cat === 'pair') {
+    if (arenaState.pairKey !== 'all') {
+      const [a, b] = arenaState.pairKey.split('_');
+      return [LETTER_MAP[a], LETTER_MAP[b]].filter(Boolean);
+    }
+    return LETTERS.filter(l => l.cat === 'pair');
+  }
+  if (arenaState.cat === 'all') return LETTERS;
+  return LETTERS.filter(l => l.cat === arenaState.cat);
+}
+
+function finishArenaRound(isFirstTryOk, feedbackHtml, onAfter) {
+  arenaState.total += 1;
+  if (isFirstTryOk) {
+    arenaState.ok += 1;
+    arenaState.streak += 1;
+    addPoints(10);
+    playChime('ok');
+  } else {
+    arenaState.streak = 0;
+    resetStreak();
+    playChime('err');
+  }
+  updateArenaStatsUI();
+  updateStatsUI();
+  persist();
+  const fb = document.getElementById('arenaFeedback');
+  if (fb) {
+    fb.className = isFirstTryOk
+      ? 'rounded-2xl px-4 py-3 text-sm font-semibold text-center border bg-emerald-50 border-emerald-200 text-emerald-800 pop-in'
+      : 'rounded-2xl px-4 py-3 text-sm font-semibold text-center border bg-red-50 border-red-200 text-red-800 pop-in';
+    fb.innerHTML = feedbackHtml;
+    fb.classList.remove('hidden');
+  }
+  if (onAfter) onAfter();
+}
+
+function nextArenaQuestion() {
+  arenaState.active = true;
+  const stage = document.getElementById('arenaStage');
+  const fb = document.getElementById('arenaFeedback');
+  if (!stage) return;
+  if (fb) { fb.classList.add('hidden'); fb.innerHTML = ''; }
+  const pool = getArenaLetters();
+  if (!pool.length) return;
+
+  if (arenaState.mode === 'ear') {
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    let options;
+    let subtitle;
+    if (arenaState.cat === 'pair' && target.pair && LETTER_MAP[target.pair]) {
+      options = shuffle([target, LETTER_MAP[target.pair]]);
+      const pairInfo = PAIRS_INFO.find(p => (p.a === target.ch && p.b === target.pair) || (p.b === target.ch && p.a === target.pair));
+      subtitle = pairInfo ? `Дуэль пары: ${pairInfo.a} / ${pairInfo.b} (${pairInfo.sound})` : 'Слушай разницу: резкая без воздуха или с выдохом';
+    } else {
+      const distractors = shuffle(pool.filter(l => l.ch !== target.ch)).slice(0, 3);
+      if (distractors.length < 3) {
+        shuffle(LETTERS.filter(l => l.ch !== target.ch && !distractors.some(d => d.ch === l.ch)))
+          .slice(0, 3 - distractors.length)
+          .forEach(d => distractors.push(d));
+      }
+      options = shuffle([target, ...distractors]);
+      subtitle = 'Послушай звук и выбери правильную букву';
+    }
+
+    stage.innerHTML = `
+      <div class="text-[11px] font-bold uppercase tracking-wide text-[#c2410c]">🎧 На слух • звук → буква</div>
+      <p class="text-xs sm:text-sm text-[#6b6158]">${escapeHtml(subtitle)}</p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="arPlayBtn" type="button" class="px-5 py-3 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white font-bold text-sm shadow-sm transition">🔊 Послушать</button>
+        <button id="arSlowBtn" type="button" class="px-4 py-3 rounded-2xl bg-[#fdf0ee] border border-[#f5d0cb] text-[#b83227] font-bold text-sm transition">🐢 0.75×</button>
+      </div>
+      <div id="arOpts" class="grid grid-cols-2 gap-3 w-full ${options.length === 2 ? 'max-w-xs' : 'max-w-md'} pt-1"></div>
+    `;
+    document.getElementById('arPlayBtn').onclick = () => speakLetter(target.ch, 1);
+    document.getElementById('arSlowBtn').onclick = () => speakLetter(target.ch, 0.75);
+    speakLetter(target.ch, 1);
+
+    const optsEl = document.getElementById('arOpts');
+    let answered = false;
+    let hadMistake = false;
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'py-5 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-1 transition shadow-sm';
+      btn.innerHTML = `
+        <span class="ka text-5xl font-bold leading-none">${escapeHtml(opt.ch)}</span>
+        <span class="text-xs font-bold text-[#4f463f]">${escapeHtml(opt.ru)}</span>
+        ${opt.pairRole ? `<span class="text-[10px] font-semibold text-[#8a7e73]">${escapeHtml(opt.pairRole)}</span>` : ''}
+      `;
+      btn.onclick = () => {
+        if (answered || btn.disabled) return;
+        const isRight = opt.ch === target.ch;
+        if (!isRight) {
+          if (!hadMistake) {
+            hadMistake = true;
+            recordLetterResult(target.ch, 'dictation', false);
+          }
+          btn.disabled = true;
+          btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-60');
+          playChime('err');
+          return;
+        }
+        answered = true;
+        if (!hadMistake) recordLetterResult(target.ch, 'dictation', true);
+        btn.classList.add('!border-emerald-500', '!bg-emerald-50');
+        finishArenaRound(!hadMistake,
+          `<span class="ka font-bold">${escapeHtml(target.ch)}</span> — «${escapeHtml(target.ru)}» (${escapeHtml(target.name)}). ${escapeHtml(target.tip)}`
+        );
+      };
+      optsEl.appendChild(btn);
+    });
+    return;
+  }
+
+  // Word-based modes: pick a real word with MP3 containing a letter from pool
+  const targetChars = new Set(pool.map(l => l.ch));
+  const wordCandidates = DECODE_ALL_WORDS.filter(w => {
+    if (!w || !w.ka || w.ka.includes(' ')) return false;
+    if (!hasWordAudio(WORD_DICT[w.ka] || w)) return false;
+    return [...w.ka].some(ch => targetChars.has(ch));
+  });
+  const chosenWord = wordCandidates.length
+    ? wordCandidates[Math.floor(Math.random() * wordCandidates.length)]
+    : WORDS[Math.floor(Math.random() * WORDS.length)];
+
+  if (arenaState.mode === 'word_gap') {
+    const matches = [...chosenWord.ka].map((ch, idx) => (targetChars.has(ch) ? { ch, idx } : null)).filter(Boolean);
+    const pick = matches[Math.floor(Math.random() * matches.length)];
+    const target = LETTER_MAP[pick.ch];
+    const masked = [...chosenWord.ka].map((c, i) => (i === pick.idx ? '＿' : c)).join('');
+    let options;
+    if (arenaState.cat === 'pair' && target.pair && LETTER_MAP[target.pair]) {
+      options = shuffle([target, LETTER_MAP[target.pair]]);
+    } else {
+      const distractors = shuffle(pool.filter(l => l.ch !== target.ch)).slice(0, 3);
+      if (distractors.length < 3) {
+        shuffle(LETTERS.filter(l => l.ch !== target.ch && !distractors.some(d => d.ch === l.ch)))
+          .slice(0, 3 - distractors.length)
+          .forEach(d => distractors.push(d));
+      }
+      options = shuffle([target, ...distractors]);
+    }
+
+    stage.innerHTML = `
+      <div class="text-[11px] font-bold uppercase tracking-wide text-blue-700">🔤 Буква в слове</div>
+      <div class="ka text-4xl sm:text-5xl font-bold tracking-wider">${escapeHtml(masked)}</div>
+      <div class="text-xs sm:text-sm text-[#6b6158]">${escapeHtml(chosenWord.ru)}</div>
+      <div class="flex items-center justify-center gap-3">
+        <button id="arPlayBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white font-bold text-sm shadow-sm transition">🔊 Послушать слово</button>
+        <button id="arSlowBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#fdf0ee] border border-[#f5d0cb] text-[#b83227] font-bold text-sm transition">🐢 0.75×</button>
+      </div>
+      <div id="arOpts" class="grid grid-cols-2 gap-3 w-full ${options.length === 2 ? 'max-w-xs' : 'max-w-md'} pt-1"></div>
+    `;
+    document.getElementById('arPlayBtn').onclick = () => speakWord(chosenWord.ka, 1);
+    document.getElementById('arSlowBtn').onclick = () => speakWord(chosenWord.ka, 0.75);
+    speakWord(chosenWord.ka, 1);
+
+    const optsEl = document.getElementById('arOpts');
+    let answered = false;
+    let hadMistake = false;
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'py-4 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-0.5 transition shadow-sm';
+      btn.innerHTML = `
+        <span class="ka text-4xl font-bold leading-none">${escapeHtml(opt.ch)}</span>
+        <span class="text-xs font-bold text-[#4f463f]">${escapeHtml(opt.ru)}</span>
+        ${opt.pairRole ? `<span class="text-[10px] font-semibold text-[#8a7e73]">${escapeHtml(opt.pairRole)}</span>` : ''}
+      `;
+      btn.onclick = () => {
+        if (answered || btn.disabled) return;
+        const isRight = opt.ch === target.ch;
+        if (!isRight) {
+          if (!hadMistake) {
+            hadMistake = true;
+            recordLetterResult(target.ch, 'dictation', false);
+          }
+          btn.disabled = true;
+          btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-60');
+          playChime('err');
+          return;
+        }
+        answered = true;
+        if (!hadMistake) recordLetterResult(target.ch, 'dictation', true);
+        btn.classList.add('!border-emerald-500', '!bg-emerald-50');
+        speakWord(chosenWord.ka, 1);
+        finishArenaRound(!hadMistake,
+          `<span class="ka font-bold">${escapeHtml(chosenWord.ka)}</span> (${escapeHtml(transliterateKa(chosenWord.ka))}) — буква <span class="ka font-bold">${escapeHtml(target.ch)}</span> (${escapeHtml(target.ru)})`
+        );
+      };
+      optsEl.appendChild(btn);
+    });
+    return;
+  }
+
+  // traps mode
+  const correct = transliterateKa(chosenWord.ka);
+  const options = typeof getReadingOptions === 'function' ? getReadingOptions(chosenWord.ka) : [correct];
+  stage.innerHTML = `
+    <div class="text-[11px] font-bold uppercase tracking-wide text-violet-700">👁 Чтение-ловушки</div>
+    <div class="ka text-4xl sm:text-5xl font-bold tracking-wide">${escapeHtml(chosenWord.ka)}</div>
+    <p class="text-xs text-[#6b6158]">Выбери точное звучание (осторожно с парами и особыми звуками!)</p>
+    <div id="arOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-lg pt-1"></div>
+  `;
+  const optsEl = document.getElementById('arOpts');
+  let answered = false;
+  let hadMistake = false;
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'py-3.5 px-4 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] font-bold text-base transition';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (answered || btn.disabled) return;
+      const isRight = opt === correct;
+      if (!isRight) {
+        if (!hadMistake) {
+          hadMistake = true;
+          [...new Set([...chosenWord.ka])].forEach(c => recordLetterResult(c, 'read', false));
+        }
+        btn.disabled = true;
+        btn.classList.add('shake', '!border-red-400', '!bg-red-50', 'opacity-60');
+        playChime('err');
+        return;
+      }
+      answered = true;
+      if (!hadMistake) {
+        [...new Set([...chosenWord.ka])].forEach(c => recordLetterResult(c, 'read', true));
+      }
+      btn.classList.add('!border-emerald-500', '!bg-emerald-50');
+      speakWord(chosenWord.ka, 1);
+      finishArenaRound(!hadMistake,
+        `<span class="ka font-bold">${escapeHtml(chosenWord.ka)}</span> = <b>${escapeHtml(correct)}</b> («${escapeHtml(chosenWord.ru)}»)`
+      );
+    };
+    optsEl.appendChild(btn);
+  });
+}
+
 // ==================== EVENT BINDINGS & INIT ====================
 function initApp() {
   applyTheme(document.documentElement.classList.contains('dark'), false);
@@ -1082,6 +1418,10 @@ function initApp() {
 
   // Tab 5 bindings
   document.getElementById('dictSearchInput').oninput = (e) => { dictState.query = e.target.value; renderDictionary(); };
+
+  // Tab 5 (Ear & Pairs Arena) binding
+  const arenaNextBtn = document.getElementById('arenaNextBtn');
+  if (arenaNextBtn) arenaNextBtn.onclick = () => { playChime('tap'); nextArenaQuestion(); };
 
   updateStatsUI();
   if (typeof initSyncUI === 'function') initSyncUI();
