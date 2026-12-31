@@ -57,6 +57,10 @@
         <button id="themeToggleBtn" type="button" title="Тёмная тема" class="card-surface hover:bg-[#f5f1ec] rounded-xl px-2.5 py-2 text-xs font-semibold transition">
           <span id="themeIcon">🌙</span>
         </button>
+        <button id="syncOpenBtn" type="button" title="Синхронизация прогресса (GitHub Gist)" class="relative card-surface hover:bg-[#f5f1ec] rounded-xl px-2.5 py-2 text-xs font-semibold transition">
+          <span>☁️</span>
+          <span id="syncStatusDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
         <div class="relative">
           <button id="soundToggleBtn" type="button" aria-expanded="false" aria-controls="soundMixerPanel" title="Настройки звука и микшер" class="card-surface hover:bg-[#f5f1ec] rounded-xl px-2.5 sm:px-3 py-2 text-xs font-semibold inline-flex items-center gap-1 transition">
             <span id="soundIcon">🔊</span>
@@ -415,6 +419,63 @@
     </div>
   </div>
 
+  <!-- ================= CLOUD SYNC MODAL (GITHUB GIST + JSON BACKUP) ================= -->
+  <div id="syncModal" class="session-modal-overlay fixed inset-0 z-50 hidden bg-black/55 flex items-center justify-center px-3 pt-4 pb-12 sm:p-4">
+    <div class="session-modal-card card-surface w-full sm:max-w-md overflow-y-auto rounded-3xl shadow-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2 pb-3 border-b border-[#f0eae2]">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-base font-extrabold">Синхронизация</h3>
+            <span id="syncBadgeText" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f5f1ec] text-[#6b6158]">Не подключено</span>
+          </div>
+          <p class="text-[11px] text-[#6b6158] mt-0.5">Приватный GitHub Gist — бесплатно и без сервера</p>
+        </div>
+        <button id="syncCloseBtn" type="button" title="Закрыть" class="w-8 h-8 rounded-xl bg-[#f5f1ec] hover:bg-[#ebe4dc] text-xs font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <div class="rounded-xl sub-surface px-3 py-2.5 text-[11px] text-[#6b6158] space-y-1">
+        <div class="font-bold text-[#1f1b18]">Как подключить за 1 минуту:</div>
+        <div>1. На GitHub создай токен (Settings → Developer settings → Tokens classic) только с галочкой <strong>gist</strong>.</div>
+        <div>2. На первом устройстве вставь токен и нажми <strong>«Создать Gist»</strong>.</div>
+        <div>3. На втором устройстве вставь тот же токен и <strong>Gist ID</strong>, затем <strong>«Синхронизировать»</strong>.</div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label for="syncTokenInput" class="block text-xs font-semibold mb-1">GitHub Token (хранится только в этом браузере)</label>
+          <input id="syncTokenInput" type="password" autocomplete="off" placeholder="ghp_..." class="w-full text-xs rounded-xl border border-[#dcd4ca] bg-[#faf8f5] px-3 py-2 focus:outline-none" />
+        </div>
+        <div>
+          <label for="syncGistIdInput" class="block text-xs font-semibold mb-1">Gist ID (для первого устройства можно оставить пустым)</label>
+          <input id="syncGistIdInput" type="text" autocomplete="off" placeholder="например: a1b2c3d4e5f6..." class="w-full text-xs rounded-xl border border-[#dcd4ca] bg-[#faf8f5] px-3 py-2 focus:outline-none" />
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+          <input id="syncAutoToggle" type="checkbox" checked class="accent-[#b83227] w-4 h-4" />
+          <span>Автосинхронизация после уроков и при открытии</span>
+        </label>
+      </div>
+
+      <div id="syncStatusMsg" class="hidden"></div>
+
+      <div class="flex flex-wrap gap-2">
+        <button id="syncNowBtn" type="button" class="flex-1 px-3 py-2 rounded-xl bg-[#b83227] hover:bg-[#9c281f] text-white text-xs font-bold transition">Синхронизировать</button>
+        <button id="syncCreateBtn" type="button" class="px-3 py-2 rounded-xl bg-[#1f1b18] hover:bg-[#38312c] text-white text-xs font-bold transition">Создать Gist</button>
+        <button id="syncDisconnectBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-[#f5f1ec] hover:bg-[#ebe4dc] text-xs font-semibold transition">Отключить</button>
+      </div>
+
+      <div class="pt-3 border-t border-[#f0eae2] flex items-center justify-between gap-2 flex-wrap">
+        <span class="text-[11px] font-semibold text-[#6b6158]">Запасной вариант:</span>
+        <div class="flex items-center gap-2">
+          <button id="syncExportBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#f5f1ec] hover:bg-[#ebe4dc] text-[11px] font-semibold transition">Скачать JSON</button>
+          <label class="px-2.5 py-1.5 rounded-lg bg-[#f5f1ec] hover:bg-[#ebe4dc] text-[11px] font-semibold cursor-pointer transition">
+            Загрузить JSON
+            <input id="syncImportInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Zero-build data & modules (100% file:// compatible, no fetch/CORS) -->
   <script src="data/dict_words.js"></script>
   <script src="data/dict_a2_extra.js"></script>
@@ -424,6 +485,7 @@
   <script src="js/core.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/srs.js"></script>
+  <script src="js/sync.js"></script>
   <script src="js/session_engine.js"></script>
   <script src="js/exercises_alpha.js"></script>
   <script src="js/exercises_phrase.js"></script>

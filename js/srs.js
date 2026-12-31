@@ -86,6 +86,7 @@ const state = {
   pathProgress: {},         // { [nodeId]: { status, stars, bestAcc, updatedAt } }
   letterMastery: {},        // { [ch]: { seen, ok, err, streak, byType, srs } }
   srsCards: {},             // { "word:<ka>": {...}, "tag:<tag>": {...} }
+  updatedAt: 0,
 
   // UI state (not persisted)
   soundOn: true,
@@ -129,10 +130,12 @@ const state = {
     if (saved.pathProgress && typeof saved.pathProgress === 'object') state.pathProgress = saved.pathProgress;
     if (saved.letterMastery && typeof saved.letterMastery === 'object') state.letterMastery = saved.letterMastery;
     if (saved.srsCards && typeof saved.srsCards === 'object') state.srsCards = saved.srsCards;
+    state.updatedAt = Number(saved.updatedAt) || 0;
   } catch (e) {}
 })();
 
-function persist() {
+function persist(skipAutoSync = false) {
+  if (!skipAutoSync) state.updatedAt = Date.now();
   try {
     localStorage.setItem('ka_games_state', JSON.stringify({
       version: 2,
@@ -145,9 +148,11 @@ function persist() {
       alphaExamBest: state.alphaExamBest,
       pathProgress: state.pathProgress,
       letterMastery: state.letterMastery,
-      srsCards: state.srsCards
+      srsCards: state.srsCards,
+      updatedAt: state.updatedAt || Date.now()
     }));
   } catch (e) {}
+  if (!skipAutoSync && typeof scheduleAutoSync === 'function') scheduleAutoSync();
 }
 
 function recordLetterResult(ch, modeType, isCorrect) {

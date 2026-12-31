@@ -1084,6 +1084,7 @@ function initApp() {
   document.getElementById('dictSearchInput').oninput = (e) => { dictState.query = e.target.value; renderDictionary(); };
 
   updateStatsUI();
+  if (typeof initSyncUI === 'function') initSyncUI();
   switchMode('path');
 }
 
