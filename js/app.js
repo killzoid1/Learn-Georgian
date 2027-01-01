@@ -56,7 +56,7 @@ function switchTab(tab) {
   if (tab === 'builder' && state.bldPool.length === 0) pickBuilderWord(0, true);
   if (tab === 'quiz' && !state.quizCurrent) nextQuizQuestion();
   if (tab === 'alphabet') renderAlphabet();
-  if (tab === 'arena') { initArenaControls(); if (!arenaState.active) nextArenaQuestion(); }
+  if (tab === 'arena') { initArenaControls(); }
 }
 
 // ==================== FLOATING TRANSLATION & AUDIO POPOVER ====================
@@ -819,8 +819,28 @@ const arenaState = {
   ok: 0,
   total: 0,
   active: false,
+  modalOpen: false,
   controlsBound: false
 };
+
+function openArenaModal() {
+  const modal = document.getElementById('arenaModal');
+  if (!modal) return;
+  arenaState.modalOpen = true;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  syncArenaButtons();
+  updateArenaStatsUI();
+  nextArenaQuestion();
+}
+
+function closeArenaModal() {
+  const modal = document.getElementById('arenaModal');
+  if (!modal) return;
+  arenaState.modalOpen = false;
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
 
 function getArenaGroupPool() {
   if (arenaState.cat === 'pair') {
@@ -896,7 +916,7 @@ function renderArenaLetterPicker() {
         set.add(l.ch);
       }
       syncArenaButtons();
-      nextArenaQuestion();
+      if (arenaState.modalOpen) nextArenaQuestion();
     };
     cGrid.appendChild(btn);
   });
@@ -905,8 +925,12 @@ function renderArenaLetterPicker() {
 function updateArenaStatsUI() {
   const sEl = document.getElementById('arenaStreak');
   const aEl = document.getElementById('arenaAcc');
+  const msEl = document.getElementById('arenaModalStreak');
+  const maEl = document.getElementById('arenaModalAcc');
   if (sEl) sEl.textContent = String(arenaState.streak);
   if (aEl) aEl.textContent = `${arenaState.ok}/${arenaState.total}`;
+  if (msEl) msEl.textContent = String(arenaState.streak);
+  if (maEl) maEl.textContent = `${arenaState.ok}/${arenaState.total}`;
 }
 
 function syncArenaButtons() {
@@ -934,20 +958,22 @@ function syncArenaButtons() {
       ? 'px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition'
       : 'px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition';
   }
-  const fWrap = document.getElementById('arenaFiltersWrap');
-  if (fWrap) fWrap.classList.toggle('hidden', !arenaState.filtersOpen);
-  const fBtn = document.getElementById('arenaFiltersToggleBtn');
-  if (fBtn) fBtn.textContent = arenaState.filtersOpen ? '⚙️ Свернуть ▴' : '⚙️ Фильтры ▾';
-  const sumPill = document.getElementById('arenaSummaryPill');
-  if (sumPill) {
+  const mhBtn = document.getElementById('arenaModalHintsBtn');
+  if (mhBtn) {
+    mhBtn.textContent = arenaState.hideHints ? '🙈' : '👁️';
+    mhBtn.className = arenaState.hideHints
+      ? 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition shrink-0'
+      : 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition shrink-0';
+  }
+  const mSum = document.getElementById('arenaModalSummary');
+  if (mSum) {
     const pool = getArenaGroupPool();
     const activeSet = getArenaActiveSet();
     const selCount = pool.filter(l => activeSet.has(l.ch)).length;
     const catLabels = { pair: '⚔️ Парные', unique: '✨ Особые', vowel: '🔵 Гласные', easy: '🟢 Простые', all: 'Все 33', custom: '🎯 Свои' };
     const pairSuffix = arenaState.cat === 'pair' && arenaState.pairKey !== 'all' ? ` ${arenaState.pairKey.replace('_', '/')}` : '';
     const countSuffix = selCount < pool.length || arenaState.cat === 'custom' ? ` (${selCount}/${pool.length})` : '';
-    sumPill.textContent = `${catLabels[arenaState.cat] || ''}${pairSuffix}${countSuffix}`;
-    sumPill.classList.toggle('hidden', arenaState.filtersOpen);
+    mSum.textContent = `${catLabels[arenaState.cat] || 'Слух и пары'}${pairSuffix}${countSuffix}`;
   }
   document.querySelectorAll('.arena-pair-btn').forEach(b => {
     const active = b.dataset.apair === arenaState.pairKey;
@@ -982,7 +1008,7 @@ function initArenaControls() {
         arenaState.pairKey = it.key;
         arenaState.groupSelected.pair = null;
         syncArenaButtons();
-        nextArenaQuestion();
+        if (arenaState.modalOpen) nextArenaQuestion();
       };
       pairBar.appendChild(b);
     });
@@ -994,7 +1020,7 @@ function initArenaControls() {
       arenaState.cat = b.dataset.acat;
       if (arenaState.cat !== 'pair') arenaState.pairKey = 'all';
       syncArenaButtons();
-      nextArenaQuestion();
+      if (arenaState.modalOpen) nextArenaQuestion();
     };
   });
 
@@ -1003,7 +1029,7 @@ function initArenaControls() {
       playChime('tap');
       arenaState.mode = b.dataset.amode;
       syncArenaButtons();
-      nextArenaQuestion();
+      if (arenaState.modalOpen) nextArenaQuestion();
     };
   });
 
@@ -1020,7 +1046,7 @@ function initArenaControls() {
         arenaState.groupSelected[arenaState.cat] = nextSet;
       }
       syncArenaButtons();
-      nextArenaQuestion();
+      if (arenaState.modalOpen) nextArenaQuestion();
     };
   }
   const cAll = document.getElementById('arenaCustomAllBtn');
@@ -1035,28 +1061,35 @@ function initArenaControls() {
         arenaState.groupSelected[arenaState.cat] = nextSet;
       }
       syncArenaButtons();
-      nextArenaQuestion();
+      if (arenaState.modalOpen) nextArenaQuestion();
     };
   }
+  const toggleHints = () => {
+    playChime('tap');
+    arenaState.hideHints = !arenaState.hideHints;
+    syncArenaButtons();
+    document.querySelectorAll('.arena-opt-hint').forEach(el => {
+      el.classList.toggle('hidden', arenaState.hideHints);
+    });
+  };
   const hBtn = document.getElementById('arenaHideHintsBtn');
-  if (hBtn) {
-    hBtn.onclick = () => {
-      playChime('tap');
-      arenaState.hideHints = !arenaState.hideHints;
-      syncArenaButtons();
-      document.querySelectorAll('.arena-opt-hint').forEach(el => {
-        el.classList.toggle('hidden', arenaState.hideHints);
-      });
-    };
+  if (hBtn) hBtn.onclick = toggleHints;
+  const mhBtn = document.getElementById('arenaModalHintsBtn');
+  if (mhBtn) mhBtn.onclick = toggleHints;
+
+  const startBtn = document.getElementById('arenaStartBtn');
+  if (startBtn) startBtn.onclick = () => { playChime('tap'); openArenaModal(); };
+  const closeBtn = document.getElementById('arenaCloseBtn');
+  if (closeBtn) closeBtn.onclick = () => { playChime('tap'); closeArenaModal(); };
+  const modal = document.getElementById('arenaModal');
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeArenaModal();
+    });
   }
-  const fBtn = document.getElementById('arenaFiltersToggleBtn');
-  if (fBtn) {
-    fBtn.onclick = () => {
-      playChime('tap');
-      arenaState.filtersOpen = !arenaState.filtersOpen;
-      syncArenaButtons();
-    };
-  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && arenaState.modalOpen) closeArenaModal();
+  });
 
   syncArenaButtons();
   updateArenaStatsUI();

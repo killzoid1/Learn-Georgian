@@ -358,13 +358,13 @@
         </div>
       </section>
 
-      <!-- TAB 5: EAR & PAIRS ARENA -->
+      <!-- TAB 5: EAR & PAIRS ARENA (SETUP LOBBY) -->
       <section id="panel-arena" class="tab-panel hidden space-y-3">
-        <div class="card-surface rounded-2xl p-3 sm:p-4 shadow-sm space-y-2.5 sm:space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#f0eae2]">
-            <div class="min-w-0 flex items-center gap-2 flex-wrap">
+        <div class="card-surface rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#f0eae2]">
+            <div class="min-w-0">
               <h2 class="text-base sm:text-lg font-extrabold leading-tight">Слух и пары</h2>
-              <span id="arenaSummaryPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full sub-surface text-[#6b6158]"></span>
+              <p class="text-[11px] sm:text-xs text-[#6b6158]">Выбери режим и нужные буквы — игра откроется по центру экрана</p>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
               <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold sub-surface rounded-xl px-2.5 py-1">
@@ -375,15 +375,19 @@
               <button id="arenaHideHintsBtn" type="button" class="px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition">
                 👁️ Подсказки: вкл
               </button>
-              <button id="arenaFiltersToggleBtn" type="button" class="px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition">
-                ⚙️ Свернуть ▴
-              </button>
             </div>
           </div>
 
-          <!-- Collapsible Filters -->
+          <!-- Drill mode selector -->
+          <div id="arenaModeBar" class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold text-[#6b6158] uppercase tracking-wide mr-1 shrink-0">Режим:</span>
+            <button type="button" data-amode="ear" class="arena-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">🎧 На слух</button>
+            <button type="button" data-amode="word_gap" class="arena-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">🔤 Буква в слове</button>
+            <button type="button" data-amode="traps" class="arena-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">👁 Чтение-ловушки</button>
+          </div>
+
+          <!-- Category pills & letter picker -->
           <div id="arenaFiltersWrap" class="space-y-2.5">
-            <!-- Category pills -->
             <div id="arenaCatBar" class="flex flex-wrap gap-1.5">
               <button type="button" data-acat="pair" class="arena-cat-btn px-2.5 py-1 rounded-xl text-xs font-bold transition">⚔️ Парные (10)</button>
               <button type="button" data-acat="unique" class="arena-cat-btn px-2.5 py-1 rounded-xl text-xs font-bold transition">✨ Особые (6)</button>
@@ -410,24 +414,11 @@
               </div>
               <div id="arenaCustomGrid" class="flex flex-wrap gap-2"></div>
             </div>
-
           </div>
 
-          <!-- Always-visible drill mode bar -->
-          <div id="arenaModeBar" class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[11px] font-bold text-[#6b6158] uppercase tracking-wide mr-1 shrink-0">Режим:</span>
-            <button type="button" data-amode="ear" class="arena-mode-btn px-2.5 py-1 rounded-xl text-xs font-bold transition">🎧 На слух</button>
-            <button type="button" data-amode="word_gap" class="arena-mode-btn px-2.5 py-1 rounded-xl text-xs font-bold transition">🔤 Буква в слове</button>
-            <button type="button" data-amode="traps" class="arena-mode-btn px-2.5 py-1 rounded-xl text-xs font-bold transition">👁 Чтение-ловушки</button>
-          </div>
-
-          <!-- Arena stage -->
-          <div id="arenaStage" class="rounded-2xl sub-surface p-3 sm:p-5 min-h-[190px] sm:min-h-[205px] flex flex-col items-center justify-center text-center space-y-2.5 sm:space-y-3"></div>
-
-          <div id="arenaActionBar" class="sticky bottom-3 z-20 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-0.5 min-h-[44px]">
-            <div id="arenaFeedback" class="hidden flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold leading-snug text-center sm:text-left border shadow-sm"></div>
-            <button id="arenaNextBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-[#1f1b18] hover:bg-[#38312c] text-white text-xs sm:text-sm font-bold transition shadow-sm shrink-0">Пропустить →</button>
-          </div>
+          <button id="arenaStartBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white text-sm sm:text-base font-extrabold shadow-md transition">
+            ▶ Начать тренировку
+          </button>
         </div>
       </section>
     </main>
@@ -450,6 +441,40 @@
         <div id="dictEmpty" class="hidden text-center py-8 text-sm text-[#6b6158]">Ничего не найдено — попробуй другое слово или категорию.</div>
       </div>
     </main>
+  </div>
+
+  <!-- ================= ARENA MODAL (CENTERED EAR & PAIRS TRAINER) ================= -->
+  <div id="arenaModal" class="arena-modal-overlay fixed inset-0 z-40 hidden flex items-center justify-center px-3 sm:p-4">
+    <div class="arena-modal-card card-surface w-full sm:max-w-lg overflow-y-auto rounded-3xl shadow-2xl p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+      <div class="flex items-center gap-2 pb-2 border-b border-[#f0eae2]">
+        <button id="arenaCloseBtn" type="button" class="w-9 h-9 rounded-xl bg-[#f5f1ec] hover:bg-[#ebe4dc] flex items-center justify-center text-sm font-bold shrink-0" title="Закрыть тренировку">✕</button>
+        <div class="flex-1 min-w-0">
+          <div id="arenaModalSummary" class="text-xs font-extrabold truncate">Слух и пары</div>
+          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#6b6158]">
+            <span>Серия: <strong id="arenaModalStreak" class="text-emerald-700 tabular-nums">0</strong></span>
+            <span>|</span>
+            <span>Точно: <strong id="arenaModalAcc" class="text-[#b83227] tabular-nums">0/0</strong></span>
+          </div>
+        </div>
+        <button id="arenaModalHintsBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition shrink-0" title="Скрыть / показать подсказки">
+          👁️
+        </button>
+      </div>
+
+      <!-- Compact mode switcher right inside popup -->
+      <div id="arenaModalModeBar" class="flex items-center justify-center gap-1.5 flex-wrap">
+        <button type="button" data-amode="ear" class="arena-mode-btn px-2.5 py-1 rounded-xl text-[11px] font-bold transition">🎧 На слух</button>
+        <button type="button" data-amode="word_gap" class="arena-mode-btn px-2.5 py-1 rounded-xl text-[11px] font-bold transition">🔤 В слове</button>
+        <button type="button" data-amode="traps" class="arena-mode-btn px-2.5 py-1 rounded-xl text-[11px] font-bold transition">👁 Ловушки</button>
+      </div>
+
+      <div id="arenaStage" class="rounded-2xl sub-surface p-3 sm:p-4 min-h-[185px] flex flex-col items-center justify-center text-center space-y-2.5"></div>
+
+      <div id="arenaActionBar" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 min-h-[44px]">
+        <div id="arenaFeedback" class="hidden flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold leading-snug text-center sm:text-left border"></div>
+        <button id="arenaNextBtn" type="button" class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-[#1f1b18] hover:bg-[#38312c] text-white text-sm font-bold transition shadow-sm shrink-0">Пропустить →</button>
+      </div>
+    </div>
   </div>
 
   <!-- ================= SESSION MODAL (DUOLINGO-STYLE LESSON RUNNER) ================= -->

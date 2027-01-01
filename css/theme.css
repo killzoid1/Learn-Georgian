@@ -495,3 +495,28 @@ html.dark .arena-letter-chip.is-selected {
 .arena-letter-chip.is-unselected:hover {
   opacity: 0.85;
 }
+
+/* ==================== ARENA POPUP MODAL ==================== */
+.arena-modal-overlay {
+  background: rgba(15, 12, 10, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+  padding-bottom: max(7rem, calc(env(safe-area-inset-bottom) + 6rem));
+}
+.arena-modal-card {
+  max-height: calc(100vh - 8.5rem);
+  max-height: calc(100dvh - 8.5rem);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 640px) {
+  .arena-modal-overlay {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .arena-modal-card {
+    max-height: 88vh;
+    max-height: 88dvh;
+  }
+}
