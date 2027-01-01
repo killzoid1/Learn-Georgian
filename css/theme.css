@@ -367,7 +367,7 @@ html.dark .mastery-bar { background: rgba(255, 255, 255, 0.12); }
   border: 1px solid var(--border);
 }
 
-/* Dark mode compatibility overrides for legacy v1 trainer markup */
+/* Dark mode compatibility overrides for trainer markup */
 html.dark .bg-white { background-color: var(--card) !important; }
 html.dark .bg-\[\#faf8f5\], html.dark .bg-\[\#faf7f2\] { background-color: var(--surface-soft) !important; }
 html.dark .bg-\[\#f5f1ec\], html.dark .bg-\[\#f5f2ee\], html.dark .bg-\[\#f0eae2\] { background-color: var(--surface) !important; }

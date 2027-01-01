@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Batch TTS generator for Learn-Georgian v2 (A2 words, sentences, and dialogue lines).
+"""Batch TTS generator for Learn-Georgian (A2 words, sentences, and dialogue lines).
 
-Reads v2/audio_a2_manifest.json and generates missing MP3 files via Gemini TTS
+Reads audio_a2_manifest.json and generates missing MP3 files via Gemini TTS
 (language ka-GE, voice Kore). Requires GEMINI_API_KEY in environment.
 
 Usage examples:
-  python3 v2/tools/generate_a2_audio.py --dry-run
-  GEMINI_API_KEY=... python3 v2/tools/generate_a2_audio.py --only words
-  GEMINI_API_KEY=... python3 v2/tools/generate_a2_audio.py --only sentences
-  python3 v2/tools/generate_a2_audio.py --sync-flags
+  python3 tools/generate_a2_audio.py --dry-run
+  GEMINI_API_KEY=... python3 tools/generate_a2_audio.py --only words
+  GEMINI_API_KEY=... python3 tools/generate_a2_audio.py --only sentences
+  python3 tools/generate_a2_audio.py --sync-flags
 """
 
 import argparse
@@ -37,7 +37,7 @@ def is_ready_mp3(path: Path) -> bool:
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Generate v2 A2 audio MP3s with Gemini Kore TTS")
+    p = argparse.ArgumentParser(description="Generate A2 audio MP3s with Gemini Kore TTS")
     p.add_argument("--dry-run", action="store_true", help="List missing files without calling the API")
     p.add_argument("--only", choices=["words", "sentences"], help="Generate only words or only sentences")
     p.add_argument("--sync-flags", action="store_true", help="Update hasAudio flags in data/dict_a2_extra.js from disk")
