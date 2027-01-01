@@ -806,6 +806,7 @@ const arenaState = {
   pairKey: 'all',      // 'all' or e.g. 'კ_ქ'
   mode: 'ear',         // 'ear' | 'word_gap' | 'traps'
   hideHints: false,    // hide Russian sound hints on answer buttons
+  filtersOpen: true,   // collapsible settings strip
   customLetters: new Set(['კ', 'ქ', 'ტ', 'თ', 'პ', 'ფ']),
   streak: 0,
   ok: 0,
@@ -844,8 +845,20 @@ function syncArenaButtons() {
   if (hBtn) {
     hBtn.textContent = arenaState.hideHints ? '🙈 Подсказки: скрыты' : '👁️ Подсказки: вкл';
     hBtn.className = arenaState.hideHints
-      ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition shrink-0'
-      : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition shrink-0';
+      ? 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition shrink-0'
+      : 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition shrink-0';
+  }
+  const fWrap = document.getElementById('arenaFiltersWrap');
+  if (fWrap) fWrap.classList.toggle('hidden', !arenaState.filtersOpen);
+  const fBtn = document.getElementById('arenaFiltersToggleBtn');
+  if (fBtn) fBtn.textContent = arenaState.filtersOpen ? '⚙️ Свернуть ▴' : '⚙️ Фильтры ▾';
+  const sumPill = document.getElementById('arenaSummaryPill');
+  if (sumPill) {
+    const catLabels = { pair: '⚔️ Парные', unique: '✨ Особые', vowel: '🔵 Гласные', easy: '🟢 Простые', all: 'Все 33', custom: `🎯 Свои (${arenaState.customLetters.size})` };
+    const modeLabels = { ear: 'На слух', word_gap: 'Буква в слове', traps: 'Ловушки' };
+    const pairSuffix = arenaState.cat === 'pair' && arenaState.pairKey !== 'all' ? ` ${arenaState.pairKey.replace('_', '/')}` : '';
+    sumPill.textContent = `${catLabels[arenaState.cat] || ''}${pairSuffix} • ${modeLabels[arenaState.mode] || ''}`;
+    sumPill.classList.toggle('hidden', arenaState.filtersOpen);
   }
   document.querySelectorAll('.arena-pair-btn').forEach(b => {
     const active = b.dataset.apair === arenaState.pairKey;
@@ -880,6 +893,7 @@ function initArenaControls() {
     items.forEach(it => {
       const b = document.createElement('button');
       b.type = 'button';
+      b.className = 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-[#4f463f] border border-[#e8e1d9] hover:border-[#c2410c] transition';
       b.dataset.apair = it.key;
       b.textContent = it.label;
       b.onclick = () => {
@@ -962,6 +976,14 @@ function initArenaControls() {
       });
     };
   }
+  const fBtn = document.getElementById('arenaFiltersToggleBtn');
+  if (fBtn) {
+    fBtn.onclick = () => {
+      playChime('tap');
+      arenaState.filtersOpen = !arenaState.filtersOpen;
+      syncArenaButtons();
+    };
+  }
 
   syncArenaButtons();
   updateArenaStatsUI();
@@ -1001,8 +1023,8 @@ function finishArenaRound(isFirstTryOk, feedbackHtml, onAfter) {
   const fb = document.getElementById('arenaFeedback');
   if (fb) {
     fb.className = isFirstTryOk
-      ? 'rounded-2xl px-4 py-3 text-sm font-semibold text-center border bg-emerald-50 border-emerald-200 text-emerald-800 pop-in'
-      : 'rounded-2xl px-4 py-3 text-sm font-semibold text-center border bg-red-50 border-red-200 text-red-800 pop-in';
+      ? 'flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-center sm:text-left border bg-emerald-50 border-emerald-200 text-emerald-800 pop-in'
+      : 'flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-center sm:text-left border bg-red-50 border-red-200 text-red-800 pop-in';
     fb.innerHTML = feedbackHtml;
     fb.classList.remove('hidden');
   }
