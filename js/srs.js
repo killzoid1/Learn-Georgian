@@ -16,6 +16,7 @@ function getRetrievability(card, now = Date.now()) {
 function reviewFsrsCard(card, rating, now = Date.now()) {
   const c = { ...createEmptySrs(), ...(card || {}) };
   const r = Math.max(1, Math.min(4, rating));
+  if (c.reps > 0 && r > 1 && now < c.due) return c; // ещё рано, интервал не растим
   if (c.reps === 0) {
     c.s = r === 1 ? 0.35 : r === 2 ? 0.8 : r === 3 ? 1.8 : 4.0;
     c.d = Math.max(1, Math.min(10, 5.5 - (r - 2) * 0.7));

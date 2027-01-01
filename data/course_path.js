@@ -866,9 +866,9 @@ window.GEORGIAN_COURSE = {
           title: 'Настоящее время и маршрут по городу',
           titleEn: 'Daily verbs & directions',
           grammarKey: {
-            short: 'Базовые глаголы 1-го лица (Серия I): მივდივარ (иду), ვჭამ (ем), ვსვამ (пью), ვყიდულობ (покупаю), ვკითხულობ (читаю).',
-            ruBridge: 'Запоминай букву ვ- в начале как маркер «я».',
-            enBridge: 'Look for leading ვ- (or მი-ვ- for motion) as the "I" marker.'
+            short: 'Базовые глаголы 1-го лица (Серия I): მივდივარ (иду), ვჭამ (ем), ვსვამ (пью), ვყიდულობ (покупаю), ვკითხულობ (читаю). В настоящем времени прямое дополнение получает окончание датива -ს (ხინკალს, წყალს, წიგნს, ფილმს, ქართულს).',
+            ruBridge: 'Запоминай ვ- в начале глагола («я») и -ს на конце объекта (что? / кого?).',
+            enBridge: 'Look for leading ვ- ("I") and dative -ს on the direct object in Series I.'
           },
           nodes: [
             {
@@ -896,18 +896,18 @@ window.GEORGIAN_COURSE = {
                 {
                   id: 's_051', ka: 'მე ხინკალს ვჭამ', audio: 'audio/sentences/s_051.mp3',
                   ru: 'Я ем хинкали', en: 'I am eating khinkali',
-                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'ხინკალი', role: 'obj', dictKey: 'ხინკალი', label: 'хинкали' }, { text: 'ვჭამ', role: 'verb', dictKey: 'ვჭამ', label: 'ем' }],
+                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'ხინკალს', role: 'obj', dictKey: 'ხინკალი', label: 'хинкали (-ს)' }, { text: 'ვჭამ', role: 'verb', dictKey: 'ვჭამ', label: 'ем' }],
                   distractors: ['ვსვამ', 'ვჭამე'],
-                  transferHint: { ru: 'ვჭამ — «я ем», ვსვამ — «я пью».', en: 'ვჭამ = I eat, ვსვამ = I drink.' },
-                  tags: ['series1_v']
+                  transferHint: { ru: 'ვჭამ — «я ем», объект в настоящем времени получает -ს (ხინკალი → ხინკალს).', en: 'ვჭამ = I eat; direct object takes dative -ს in present tense.' },
+                  tags: ['series1_v', 'dative_s']
                 },
                 {
-                  id: 's_052', ka: 'მე წყალი ვსვამ', audio: 'audio/sentences/s_052.mp3',
+                  id: 's_052', ka: 'მე წყალს ვსვამ', audio: 'audio/sentences/s_052.mp3',
                   ru: 'Я пью воду', en: 'I drink water',
-                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'წყალი', role: 'obj', dictKey: 'წყალი', label: 'вода' }, { text: 'ვსვამ', role: 'verb', dictKey: 'ვსვამ', label: 'пью' }],
+                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'წყალს', role: 'obj', dictKey: 'წყალი', label: 'воду (-ს)' }, { text: 'ვსვამ', role: 'verb', dictKey: 'ვსვამ', label: 'пью' }],
                   distractors: ['ვჭამ', 'დავლიე'],
-                  transferHint: { ru: 'В разговорной речи на старте главное запомнить связку ვ-სვამ.', en: 'Note: in full grammar objects take dative -ს in Series I.' },
-                  tags: ['series1_v']
+                  transferHint: { ru: 'В настоящем времени (Серия I) прямое дополнение принимает -ს: წყალი → წყალს.', en: 'In Series I (present), the direct object takes dative -ს: წყალი → წყალს.' },
+                  tags: ['series1_v', 'dative_s']
                 },
                 {
                   id: 's_053', ka: 'მე მაღაზიაში ვყიდულობ', audio: 'audio/sentences/s_053.mp3',
@@ -918,28 +918,28 @@ window.GEORGIAN_COURSE = {
                   tags: ['series1_v']
                 },
                 {
-                  id: 's_054', ka: 'მე წიგნი ვკითხულობ', audio: 'audio/sentences/s_054.mp3',
+                  id: 's_054', ka: 'მე წიგნს ვკითხულობ', audio: 'audio/sentences/s_054.mp3',
                   ru: 'Я читаю книгу', en: 'I am reading a book',
-                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'წიგნი', role: 'obj', dictKey: 'წიგნი', label: 'книга' }, { text: 'ვკითხულობ', role: 'verb', dictKey: 'ვკითხულობ', label: 'читаю' }],
+                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'წიგნს', role: 'obj', dictKey: 'წიგნი', label: 'книгу (-ს)' }, { text: 'ვკითხულობ', role: 'verb', dictKey: 'ვკითხულობ', label: 'читаю' }],
                   distractors: ['ვწერ', 'ვუყურებ'],
-                  transferHint: { ru: 'კითხვა = и «читать», и «спрашивать».', en: 'ვკითხულობ means both "I read" and "I ask".' },
-                  tags: ['series1_v']
+                  transferHint: { ru: 'წიგნი → წიგნს (-ს у прямого дополнения). კითხვა = и «читать», и «спрашивать».', en: 'წიგნი → წიგნს (dative -ს). ვკითხულობ means both "I read" and "I ask".' },
+                  tags: ['series1_v', 'dative_s']
                 },
                 {
-                  id: 's_055', ka: 'მე ფილმი ვუყურებ', audio: 'audio/sentences/s_055.mp3',
+                  id: 's_055', ka: 'მე ფილმს ვუყურებ', audio: 'audio/sentences/s_055.mp3',
                   ru: 'Я смотрю фильм', en: 'I am watching a movie',
-                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'ფილმი', role: 'obj', dictKey: 'ფილმი', label: 'фильм' }, { text: 'ვუყურებ', role: 'verb', dictKey: 'ვუყურებ', label: 'смотрю' }],
+                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'ფილმს', role: 'obj', dictKey: 'ფილმი', label: 'фильм (-ს)' }, { text: 'ვუყურებ', role: 'verb', dictKey: 'ვუყურებ', label: 'смотрю' }],
                   distractors: ['ვკითხულობ', 'ვწერ'],
-                  transferHint: { ru: 'ვუყურებ — «я смотрю».', en: 'ვუყურებ = I watch.' },
-                  tags: ['series1_v']
+                  transferHint: { ru: 'ფილმი → ფილმს (-ს у объекта). ვუყურებ — «я смотрю».', en: 'ფილმი → ფილმს (dative -ს). ვუყურებ = I watch.' },
+                  tags: ['series1_v', 'dative_s']
                 },
                 {
-                  id: 's_056', ka: 'მე ქართული ვსწავლობ', audio: 'audio/sentences/s_056.mp3',
+                  id: 's_056', ka: 'მე ქართულს ვსწავლობ', audio: 'audio/sentences/s_056.mp3',
                   ru: 'Я учу грузинский', en: 'I am learning Georgian',
-                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'ქართული', role: 'obj', dictKey: 'ქართული', label: 'грузинский' }, { text: 'ვსწავლობ', role: 'verb', dictKey: 'ვსწავლობ', label: 'учу' }],
+                  tokens: [{ text: 'მე', role: 'subj', dictKey: 'მე', label: 'я' }, { text: 'ქართულს', role: 'obj', dictKey: 'ქართული', label: 'грузинский (-ს)' }, { text: 'ვსწავლობ', role: 'verb', dictKey: 'ვსწავლობ', label: 'учу' }],
                   distractors: ['ვმუშაობ', 'ვცხოვრობ'],
-                  transferHint: { ru: 'Главная фраза для жизни в Грузии!', en: 'Essential phrase to use with locals!' },
-                  tags: ['series1_v']
+                  transferHint: { ru: 'ქართული → ქართულს (-ს в настоящем времени). Главная фраза для жизни в Грузии!', en: 'ქართული → ქართულს (dative -ს in present). Essential phrase for Georgia!' },
+                  tags: ['series1_v', 'dative_s']
                 }
               ]
             },
