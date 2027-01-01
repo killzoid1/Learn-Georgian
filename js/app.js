@@ -808,12 +808,99 @@ const arenaState = {
   hideHints: false,    // hide Russian sound hints on answer buttons
   filtersOpen: typeof window === 'undefined' ? true : window.innerWidth >= 640, // collapsed by default on mobile
   customLetters: new Set(['კ', 'ქ', 'ტ', 'თ', 'პ', 'ფ']),
+  groupSelected: {
+    pair: null,
+    unique: null,
+    vowel: null,
+    easy: null,
+    all: null
+  },
   streak: 0,
   ok: 0,
   total: 0,
   active: false,
   controlsBound: false
 };
+
+function getArenaGroupPool() {
+  if (arenaState.cat === 'pair') {
+    if (arenaState.pairKey !== 'all') {
+      const [a, b] = arenaState.pairKey.split('_');
+      return [LETTER_MAP[a], LETTER_MAP[b]].filter(Boolean);
+    }
+    return LETTERS.filter(l => l.cat === 'pair');
+  }
+  if (arenaState.cat === 'all' || arenaState.cat === 'custom') return LETTERS;
+  return LETTERS.filter(l => l.cat === arenaState.cat);
+}
+
+function getArenaActiveSet() {
+  if (arenaState.cat === 'custom') return arenaState.customLetters;
+  const pool = getArenaGroupPool();
+  const saved = arenaState.groupSelected[arenaState.cat];
+  if (!saved) {
+    const full = new Set(pool.map(l => l.ch));
+    arenaState.groupSelected[arenaState.cat] = full;
+    return full;
+  }
+  // Ensure at least one letter from current pool stays active
+  const inPool = pool.filter(l => saved.has(l.ch));
+  if (!inPool.length) {
+    const full = new Set(pool.map(l => l.ch));
+    arenaState.groupSelected[arenaState.cat] = full;
+    return full;
+  }
+  return saved;
+}
+
+function renderArenaLetterPicker() {
+  const cGrid = document.getElementById('arenaCustomGrid');
+  const cLabel = document.getElementById('arenaCustomLabel');
+  if (!cGrid) return;
+  const pool = getArenaGroupPool();
+  const activeSet = getArenaActiveSet();
+  const selectedInPool = pool.filter(l => activeSet.has(l.ch)).length;
+
+  const groupNames = {
+    pair: 'Парные',
+    unique: 'Особые',
+    vowel: 'Гласные',
+    easy: 'Простые',
+    all: 'Все 33',
+    custom: 'Свои буквы'
+  };
+  if (cLabel) {
+    cLabel.innerHTML = `Буквы из «${escapeHtml(groupNames[arenaState.cat] || '')}» (<span id="arenaCustomCount">${selectedInPool}</span>/${pool.length}):`;
+  }
+
+  cGrid.innerHTML = '';
+  pool.forEach(l => {
+    const selected = activeSet.has(l.ch);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.ach = l.ch;
+    btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    btn.title = `${l.ch} — ${l.ru} (${l.name})`;
+    btn.className = selected
+      ? `arena-letter-chip is-selected ${catClass(l.cat)}`
+      : 'arena-letter-chip is-unselected';
+    btn.innerHTML = `<span class="alc-ka ka">${escapeHtml(l.ch)}</span><span class="alc-ru">${escapeHtml(l.ru)}</span>`;
+    btn.onclick = () => {
+      playChime('tap');
+      const set = getArenaActiveSet();
+      const poolChars = new Set(pool.map(x => x.ch));
+      const countInPool = [...set].filter(c => poolChars.has(c)).length;
+      if (set.has(l.ch)) {
+        if (countInPool > 1) set.delete(l.ch);
+      } else {
+        set.add(l.ch);
+      }
+      syncArenaButtons();
+      nextArenaQuestion();
+    };
+    cGrid.appendChild(btn);
+  });
+}
 
 function updateArenaStatsUI() {
   const sEl = document.getElementById('arenaStreak');
@@ -838,9 +925,8 @@ function syncArenaButtons() {
   const wrap = document.getElementById('arenaPairBarWrap');
   if (wrap) wrap.classList.toggle('hidden', arenaState.cat !== 'pair');
   const cWrap = document.getElementById('arenaCustomBarWrap');
-  if (cWrap) cWrap.classList.toggle('hidden', arenaState.cat !== 'custom');
-  const cCnt = document.getElementById('arenaCustomCount');
-  if (cCnt) cCnt.textContent = String(arenaState.customLetters.size);
+  if (cWrap) cWrap.classList.remove('hidden');
+  renderArenaLetterPicker();
   const hBtn = document.getElementById('arenaHideHintsBtn');
   if (hBtn) {
     hBtn.textContent = arenaState.hideHints ? '🙈 Подсказки: скрыты' : '👁️ Подсказки: вкл';
@@ -854,10 +940,14 @@ function syncArenaButtons() {
   if (fBtn) fBtn.textContent = arenaState.filtersOpen ? '⚙️ Свернуть ▴' : '⚙️ Фильтры ▾';
   const sumPill = document.getElementById('arenaSummaryPill');
   if (sumPill) {
-    const catLabels = { pair: '⚔️ Парные', unique: '✨ Особые', vowel: '🔵 Гласные', easy: '🟢 Простые', all: 'Все 33', custom: `🎯 Свои (${arenaState.customLetters.size})` };
+    const pool = getArenaGroupPool();
+    const activeSet = getArenaActiveSet();
+    const selCount = pool.filter(l => activeSet.has(l.ch)).length;
+    const catLabels = { pair: '⚔️ Парные', unique: '✨ Особые', vowel: '🔵 Гласные', easy: '🟢 Простые', all: 'Все 33', custom: '🎯 Свои' };
     const modeLabels = { ear: 'На слух', word_gap: 'Буква в слове', traps: 'Ловушки' };
     const pairSuffix = arenaState.cat === 'pair' && arenaState.pairKey !== 'all' ? ` ${arenaState.pairKey.replace('_', '/')}` : '';
-    sumPill.textContent = `${catLabels[arenaState.cat] || ''}${pairSuffix} • ${modeLabels[arenaState.mode] || ''}`;
+    const countSuffix = selCount < pool.length || arenaState.cat === 'custom' ? ` (${selCount}/${pool.length})` : '';
+    sumPill.textContent = `${catLabels[arenaState.cat] || ''}${pairSuffix}${countSuffix} • ${modeLabels[arenaState.mode] || ''}`;
     sumPill.classList.toggle('hidden', arenaState.filtersOpen);
   }
   document.querySelectorAll('.arena-pair-btn').forEach(b => {
@@ -865,14 +955,6 @@ function syncArenaButtons() {
     b.className = active
       ? 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-[#fff4ed] text-[#c2410c] border-2 border-[#c2410c] transition'
       : 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-[#4f463f] border border-[#e8e1d9] hover:border-[#c2410c] transition';
-  });
-  document.querySelectorAll('.arena-custom-chip').forEach(b => {
-    const ch = b.dataset.ach;
-    const selected = arenaState.customLetters.has(ch);
-    const cat = LETTER_MAP[ch]?.cat || 'easy';
-    b.className = selected
-      ? `arena-custom-chip ka w-9 h-9 rounded-xl border-2 text-base font-bold transition shadow-sm ${catClass(cat)} !border-[#b83227] ring-1 ring-[#b83227]`
-      : 'arena-custom-chip ka w-9 h-9 rounded-xl border border-[#e8e1d9] bg-white text-[#8a7e73] text-base font-bold opacity-60 hover:opacity-100 transition';
   });
 }
 
@@ -899,6 +981,7 @@ function initArenaControls() {
       b.onclick = () => {
         playChime('tap');
         arenaState.pairKey = it.key;
+        arenaState.groupSelected.pair = null;
         syncArenaButtons();
         nextArenaQuestion();
       };
@@ -925,33 +1008,18 @@ function initArenaControls() {
     };
   });
 
-  const cGrid = document.getElementById('arenaCustomGrid');
-  if (cGrid) {
-    cGrid.innerHTML = '';
-    LETTERS.forEach(l => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.ach = l.ch;
-      btn.title = `${l.ch} — ${l.ru} (${l.name})`;
-      btn.textContent = l.ch;
-      btn.onclick = () => {
-        playChime('tap');
-        if (arenaState.customLetters.has(l.ch)) {
-          if (arenaState.customLetters.size > 1) arenaState.customLetters.delete(l.ch);
-        } else {
-          arenaState.customLetters.add(l.ch);
-        }
-        syncArenaButtons();
-        nextArenaQuestion();
-      };
-      cGrid.appendChild(btn);
-    });
-  }
   const cClear = document.getElementById('arenaCustomClearBtn');
   if (cClear) {
     cClear.onclick = () => {
       playChime('tap');
-      arenaState.customLetters = new Set(['კ', 'ქ']);
+      const pool = getArenaGroupPool();
+      const first = pool[0]?.ch;
+      const nextSet = new Set(first ? [first] : ['კ']);
+      if (arenaState.cat === 'custom') {
+        arenaState.customLetters = nextSet;
+      } else {
+        arenaState.groupSelected[arenaState.cat] = nextSet;
+      }
       syncArenaButtons();
       nextArenaQuestion();
     };
@@ -960,7 +1028,13 @@ function initArenaControls() {
   if (cAll) {
     cAll.onclick = () => {
       playChime('tap');
-      arenaState.customLetters = new Set(LETTERS.map(l => l.ch));
+      const pool = getArenaGroupPool();
+      const nextSet = new Set(pool.map(l => l.ch));
+      if (arenaState.cat === 'custom') {
+        arenaState.customLetters = nextSet;
+      } else {
+        arenaState.groupSelected[arenaState.cat] = nextSet;
+      }
       syncArenaButtons();
       nextArenaQuestion();
     };
@@ -990,19 +1064,10 @@ function initArenaControls() {
 }
 
 function getArenaLetters() {
-  if (arenaState.cat === 'custom') {
-    const picked = LETTERS.filter(l => arenaState.customLetters.has(l.ch));
-    return picked.length ? picked : LETTERS;
-  }
-  if (arenaState.cat === 'pair') {
-    if (arenaState.pairKey !== 'all') {
-      const [a, b] = arenaState.pairKey.split('_');
-      return [LETTER_MAP[a], LETTER_MAP[b]].filter(Boolean);
-    }
-    return LETTERS.filter(l => l.cat === 'pair');
-  }
-  if (arenaState.cat === 'all') return LETTERS;
-  return LETTERS.filter(l => l.cat === arenaState.cat);
+  const pool = getArenaGroupPool();
+  const activeSet = getArenaActiveSet();
+  const picked = pool.filter(l => activeSet.has(l.ch));
+  return picked.length ? picked : pool;
 }
 
 function finishArenaRound(isFirstTryOk, feedbackHtml, onAfter) {

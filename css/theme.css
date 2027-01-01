@@ -446,3 +446,52 @@ html.dark #wordPopover {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
   cursor: pointer;
 }
+
+/* ==================== ARENA LETTER PICKER CHIPS ==================== */
+.arena-letter-chip {
+  min-width: 48px;
+  height: 50px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.05;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.arena-letter-chip:active {
+  transform: scale(0.94);
+}
+.arena-letter-chip .alc-ka {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.arena-letter-chip .alc-ru {
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.arena-letter-chip.is-selected {
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(184, 50, 39, 0.25);
+  opacity: 1;
+}
+html.dark .arena-letter-chip.is-selected {
+  border-color: #f08074 !important;
+  box-shadow: 0 0 0 2px rgba(240, 128, 116, 0.28);
+}
+.arena-letter-chip.is-unselected {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1.5px dashed var(--border-strong);
+  opacity: 0.55;
+}
+.arena-letter-chip.is-unselected:hover {
+  opacity: 0.85;
+}

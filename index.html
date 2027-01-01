@@ -399,16 +399,16 @@
               <div id="arenaPairBar" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Custom letter selector (shown for 'custom') -->
-            <div id="arenaCustomBarWrap" class="hidden space-y-1.5 rounded-2xl sub-surface p-2.5">
+            <!-- Letter selector inside active group (shown for all groups) -->
+            <div id="arenaCustomBarWrap" class="space-y-2 rounded-2xl sub-surface p-2.5 sm:p-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-[11px] font-bold text-[#6b6158] uppercase tracking-wide">Выбери буквы (<span id="arenaCustomCount">0</span>):</span>
+                <span id="arenaCustomLabel" class="text-[11px] font-bold text-[#6b6158] uppercase tracking-wide">Буквы (<span id="arenaCustomCount">0</span>):</span>
                 <div class="flex items-center gap-1.5">
-                  <button id="arenaCustomClearBtn" type="button" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-white border border-[#e8e1d9] hover:border-[#b83227] transition">Сбросить</button>
-                  <button id="arenaCustomAllBtn" type="button" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-white border border-[#e8e1d9] hover:border-[#b83227] transition">Выбрать все</button>
+                  <button id="arenaCustomClearBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-[#e8e1d9] hover:border-[#b83227] transition">Сбросить</button>
+                  <button id="arenaCustomAllBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-[#e8e1d9] hover:border-[#b83227] transition">Выбрать все</button>
                 </div>
               </div>
-              <div id="arenaCustomGrid" class="flex flex-wrap gap-1.5"></div>
+              <div id="arenaCustomGrid" class="flex flex-wrap gap-2"></div>
             </div>
 
             <!-- Drill mode pills -->
