@@ -802,9 +802,11 @@ function renderDictionary() {
 
 // ==================== TAB 5: EAR & PAIRS ARENA ====================
 const arenaState = {
-  cat: 'pair',       // 'pair' | 'unique' | 'vowel' | 'easy' | 'all'
-  pairKey: 'all',    // 'all' or e.g. 'კ_ქ'
-  mode: 'ear',       // 'ear' | 'word_gap' | 'traps'
+  cat: 'pair',         // 'pair' | 'unique' | 'vowel' | 'easy' | 'all' | 'custom'
+  pairKey: 'all',      // 'all' or e.g. 'კ_ქ'
+  mode: 'ear',         // 'ear' | 'word_gap' | 'traps'
+  hideHints: false,    // hide Russian sound hints on answer buttons
+  customLetters: new Set(['კ', 'ქ', 'ტ', 'თ', 'პ', 'ფ']),
   streak: 0,
   ok: 0,
   total: 0,
@@ -834,11 +836,30 @@ function syncArenaButtons() {
   });
   const wrap = document.getElementById('arenaPairBarWrap');
   if (wrap) wrap.classList.toggle('hidden', arenaState.cat !== 'pair');
+  const cWrap = document.getElementById('arenaCustomBarWrap');
+  if (cWrap) cWrap.classList.toggle('hidden', arenaState.cat !== 'custom');
+  const cCnt = document.getElementById('arenaCustomCount');
+  if (cCnt) cCnt.textContent = String(arenaState.customLetters.size);
+  const hBtn = document.getElementById('arenaHideHintsBtn');
+  if (hBtn) {
+    hBtn.textContent = arenaState.hideHints ? '🙈 Подсказки: скрыты' : '👁️ Подсказки: вкл';
+    hBtn.className = arenaState.hideHints
+      ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition shrink-0'
+      : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition shrink-0';
+  }
   document.querySelectorAll('.arena-pair-btn').forEach(b => {
     const active = b.dataset.apair === arenaState.pairKey;
     b.className = active
       ? 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-[#fff4ed] text-[#c2410c] border-2 border-[#c2410c] transition'
       : 'arena-pair-btn ka px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-[#4f463f] border border-[#e8e1d9] hover:border-[#c2410c] transition';
+  });
+  document.querySelectorAll('.arena-custom-chip').forEach(b => {
+    const ch = b.dataset.ach;
+    const selected = arenaState.customLetters.has(ch);
+    const cat = LETTER_MAP[ch]?.cat || 'easy';
+    b.className = selected
+      ? `arena-custom-chip ka w-9 h-9 rounded-xl border-2 text-base font-bold transition shadow-sm ${catClass(cat)} !border-[#b83227] ring-1 ring-[#b83227]`
+      : 'arena-custom-chip ka w-9 h-9 rounded-xl border border-[#e8e1d9] bg-white text-[#8a7e73] text-base font-bold opacity-60 hover:opacity-100 transition';
   });
 }
 
@@ -890,11 +911,67 @@ function initArenaControls() {
     };
   });
 
+  const cGrid = document.getElementById('arenaCustomGrid');
+  if (cGrid) {
+    cGrid.innerHTML = '';
+    LETTERS.forEach(l => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.ach = l.ch;
+      btn.title = `${l.ch} — ${l.ru} (${l.name})`;
+      btn.textContent = l.ch;
+      btn.onclick = () => {
+        playChime('tap');
+        if (arenaState.customLetters.has(l.ch)) {
+          if (arenaState.customLetters.size > 1) arenaState.customLetters.delete(l.ch);
+        } else {
+          arenaState.customLetters.add(l.ch);
+        }
+        syncArenaButtons();
+        nextArenaQuestion();
+      };
+      cGrid.appendChild(btn);
+    });
+  }
+  const cClear = document.getElementById('arenaCustomClearBtn');
+  if (cClear) {
+    cClear.onclick = () => {
+      playChime('tap');
+      arenaState.customLetters = new Set(['კ', 'ქ']);
+      syncArenaButtons();
+      nextArenaQuestion();
+    };
+  }
+  const cAll = document.getElementById('arenaCustomAllBtn');
+  if (cAll) {
+    cAll.onclick = () => {
+      playChime('tap');
+      arenaState.customLetters = new Set(LETTERS.map(l => l.ch));
+      syncArenaButtons();
+      nextArenaQuestion();
+    };
+  }
+  const hBtn = document.getElementById('arenaHideHintsBtn');
+  if (hBtn) {
+    hBtn.onclick = () => {
+      playChime('tap');
+      arenaState.hideHints = !arenaState.hideHints;
+      syncArenaButtons();
+      document.querySelectorAll('.arena-opt-hint').forEach(el => {
+        el.classList.toggle('hidden', arenaState.hideHints);
+      });
+    };
+  }
+
   syncArenaButtons();
   updateArenaStatsUI();
 }
 
 function getArenaLetters() {
+  if (arenaState.cat === 'custom') {
+    const picked = LETTERS.filter(l => arenaState.customLetters.has(l.ch));
+    return picked.length ? picked : LETTERS;
+  }
   if (arenaState.cat === 'pair') {
     if (arenaState.pairKey !== 'all') {
       const [a, b] = arenaState.pairKey.split('_');
@@ -982,8 +1059,8 @@ function nextArenaQuestion() {
       btn.className = 'py-5 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-1 transition shadow-sm';
       btn.innerHTML = `
         <span class="ka text-5xl font-bold leading-none">${escapeHtml(opt.ch)}</span>
-        <span class="text-xs font-bold text-[#4f463f]">${escapeHtml(opt.ru)}</span>
-        ${opt.pairRole ? `<span class="text-[10px] font-semibold text-[#8a7e73]">${escapeHtml(opt.pairRole)}</span>` : ''}
+        <span class="arena-opt-hint text-xs font-bold text-[#4f463f] ${arenaState.hideHints ? 'hidden' : ''}">${escapeHtml(opt.ru)}</span>
+        ${opt.pairRole ? `<span class="arena-opt-hint text-[10px] font-semibold text-[#8a7e73] ${arenaState.hideHints ? 'hidden' : ''}">${escapeHtml(opt.pairRole)}</span>` : ''}
       `;
       btn.onclick = () => {
         if (answered || btn.disabled) return;
@@ -1062,8 +1139,8 @@ function nextArenaQuestion() {
       btn.className = 'py-4 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-0.5 transition shadow-sm';
       btn.innerHTML = `
         <span class="ka text-4xl font-bold leading-none">${escapeHtml(opt.ch)}</span>
-        <span class="text-xs font-bold text-[#4f463f]">${escapeHtml(opt.ru)}</span>
-        ${opt.pairRole ? `<span class="text-[10px] font-semibold text-[#8a7e73]">${escapeHtml(opt.pairRole)}</span>` : ''}
+        <span class="arena-opt-hint text-xs font-bold text-[#4f463f] ${arenaState.hideHints ? 'hidden' : ''}">${escapeHtml(opt.ru)}</span>
+        ${opt.pairRole ? `<span class="arena-opt-hint text-[10px] font-semibold text-[#8a7e73] ${arenaState.hideHints ? 'hidden' : ''}">${escapeHtml(opt.pairRole)}</span>` : ''}
       `;
       btn.onclick = () => {
         if (answered || btn.disabled) return;
