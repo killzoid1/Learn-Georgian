@@ -944,10 +944,9 @@ function syncArenaButtons() {
     const activeSet = getArenaActiveSet();
     const selCount = pool.filter(l => activeSet.has(l.ch)).length;
     const catLabels = { pair: '⚔️ Парные', unique: '✨ Особые', vowel: '🔵 Гласные', easy: '🟢 Простые', all: 'Все 33', custom: '🎯 Свои' };
-    const modeLabels = { ear: 'На слух', word_gap: 'Буква в слове', traps: 'Ловушки' };
     const pairSuffix = arenaState.cat === 'pair' && arenaState.pairKey !== 'all' ? ` ${arenaState.pairKey.replace('_', '/')}` : '';
     const countSuffix = selCount < pool.length || arenaState.cat === 'custom' ? ` (${selCount}/${pool.length})` : '';
-    sumPill.textContent = `${catLabels[arenaState.cat] || ''}${pairSuffix}${countSuffix} • ${modeLabels[arenaState.mode] || ''}`;
+    sumPill.textContent = `${catLabels[arenaState.cat] || ''}${pairSuffix}${countSuffix}`;
     sumPill.classList.toggle('hidden', arenaState.filtersOpen);
   }
   document.querySelectorAll('.arena-pair-btn').forEach(b => {
