@@ -362,6 +362,8 @@ function setupBuilderFromWord(w) {
   const chars = [...w.ka];
   state.bldOrder = chars;
   state.bldPlaced = [];
+  state.bldPlacedIds = [];
+  state.bldCompleted = false;
   state.bldPool = shuffle(chars.map((ch, i) => ({ id: i, ch, used: false })));
   const extraCandidates = [];
   chars.forEach(c => {
@@ -445,13 +447,26 @@ function renderBuilder() {
   slots.innerHTML = '';
   state.bldOrder.forEach((ch, i) => {
     const placed = state.bldPlaced[i];
+    const placedInfo = placed ? LETTER_MAP[placed] : null;
     const info = LETTER_MAP[ch];
     const box = document.createElement('button');
     box.type = 'button';
-    if (placed) {
-      box.className = `pop-in w-14 h-16 sm:w-16 sm:h-[72px] rounded-2xl border-2 flex flex-col items-center justify-center ${catClass(info.cat)} cursor-pointer`;
-      box.innerHTML = `<span class="ka text-2xl sm:text-3xl font-bold leading-none">${escapeHtml(placed)}</span><span class="text-[11px] font-bold mt-1">${escapeHtml(info.ru)}</span>`;
-      box.onclick = () => speakLetter(placed);
+    if (placed && placedInfo) {
+      box.className = `pop-in w-14 h-16 sm:w-16 sm:h-[72px] rounded-2xl border-2 flex flex-col items-center justify-center ${catClass(placedInfo.cat)} cursor-pointer`;
+      box.title = state.bldCompleted ? `${placed}` : 'Нажми, чтобы вернуть букву';
+      box.innerHTML = `<span class="ka text-2xl sm:text-3xl font-bold leading-none">${escapeHtml(placed)}</span><span class="text-[11px] font-bold mt-1">${escapeHtml(placedInfo.ru)}</span>`;
+      box.onclick = () => {
+        if (state.bldCompleted) { speakLetter(placed); return; }
+        playChime('tap');
+        const id = (state.bldPlacedIds || [])[i];
+        const tile = state.bldPool.find(p => p.id === id);
+        if (tile) tile.used = false;
+        state.bldPlaced.splice(i, 1);
+        if (state.bldPlacedIds) state.bldPlacedIds.splice(i, 1);
+        const fb = document.getElementById('bldFeedback');
+        if (fb) fb.classList.add('hidden');
+        renderBuilder();
+      };
     } else {
       box.className = 'w-14 h-16 sm:w-16 sm:h-[72px] rounded-2xl border-2 border-dashed border-[#cfc6bc] bg-white flex flex-col items-center justify-center text-[#a3978c]';
       box.innerHTML = `<span class="text-xs font-bold">${showHints ? escapeHtml(info.ru) : i + 1}</span>`;
@@ -461,54 +476,64 @@ function renderBuilder() {
 
   const pool = document.getElementById('bldPool');
   pool.innerHTML = '';
+  if (!state.bldPlacedIds) state.bldPlacedIds = [];
   state.bldPool.forEach(item => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.disabled = item.used;
     btn.className = item.used
-      ? 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-[#ece6df] bg-[#f5f2ee] text-[#c7bdb3] ka text-2xl sm:text-3xl font-bold cursor-not-allowed'
+      ? 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-dashed border-[#d6ccc2] bg-[#f5f2ee] text-[#c7bdb3] ka text-2xl sm:text-3xl font-bold cursor-pointer hover:border-[#b83227] transition select-none'
       : 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-[#e0d8cf] bg-white hover:border-[#b83227] hover:-translate-y-0.5 shadow-sm ka text-2xl sm:text-3xl font-bold transition select-none';
+    btn.title = item.used ? 'Нажми, чтобы вернуть букву' : 'Нажми, чтобы вставить букву';
     btn.textContent = item.ch;
     btn.onclick = () => {
-      if (item.used) return;
-      const now = Date.now();
-      if (state.lastTileId === item.id && (now - (state.lastTileTime || 0)) < 380) {
-        state.lastTileId = null; state.lastTileTime = 0;
-        const target = state.bldOrder[state.bldPlaced.length];
-        if (!target) return;
-        if (item.ch === target) {
-          item.used = true;
-          state.bldPlaced.push(item.ch);
-          if (state.bldPlaced.length === state.bldOrder.length) {
-            addPoints(15);
-            state.bldSolved.add(canonicalWordKey(w));
-            recordWordResult(w.ka, true);
-            persist();
-            const fb = document.getElementById('bldFeedback');
-            const tr = w.translit || transliterateKa(w.ka);
-            const safeKa = escapeHtml(w.ka);
-            fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-3 flex-wrap pop-in';
-            fb.innerHTML = `<span>Отлично! <span class="ka font-bold">${safeKa}</span> (${escapeHtml(tr)})</span><button type="button" class="ka-word-chip" data-ka-word="${safeKa}">🔊 Послушать</button>`;
-            fb.classList.remove('hidden');
-            speakWord(w.ka);
-            if (state.bldSolved.size % 3 === 0) celebrate();
-          } else {
-            speakLetter(item.ch);
-          }
-          renderBuilder();
+      if (state.bldCompleted) return;
+      if (item.used) {
+        playChime('tap');
+        const idx = state.bldPlacedIds.indexOf(item.id);
+        if (idx !== -1) {
+          state.bldPlaced.splice(idx, 1);
+          state.bldPlacedIds.splice(idx, 1);
+        }
+        item.used = false;
+        const fb = document.getElementById('bldFeedback');
+        if (fb) fb.classList.add('hidden');
+        renderBuilder();
+        return;
+      }
+      if (state.bldPlaced.length >= state.bldOrder.length) return;
+      item.used = true;
+      state.bldPlaced.push(item.ch);
+      state.bldPlacedIds.push(item.id);
+
+      const fb = document.getElementById('bldFeedback');
+      if (state.bldPlaced.length === state.bldOrder.length) {
+        const assembled = state.bldPlaced.join('');
+        const targetWord = state.bldOrder.join('');
+        if (assembled === targetWord) {
+          state.bldCompleted = true;
+          addPoints(15);
+          state.bldSolved.add(canonicalWordKey(w));
+          recordWordResult(w.ka, true);
+          persist();
+          const tr = w.translit || transliterateKa(w.ka);
+          const safeKa = escapeHtml(w.ka);
+          fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-3 flex-wrap pop-in';
+          fb.innerHTML = `<span>Отлично! <span class="ka font-bold">${safeKa}</span> (${escapeHtml(tr)})</span><button type="button" class="ka-word-chip" data-ka-word="${safeKa}">🔊 Послушать</button>`;
+          fb.classList.remove('hidden');
+          speakWord(w.ka);
+          if (state.bldSolved.size % 3 === 0) celebrate();
         } else {
           playChime('err');
           resetStreak();
-          btn.classList.add('shake', 'border-red-400', 'bg-red-50');
-          setTimeout(() => btn.classList.remove('shake', 'border-red-400', 'bg-red-50'), 320);
+          fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-red-50 border border-red-200 text-red-800 flex items-center justify-between gap-3 flex-wrap pop-in';
+          fb.innerHTML = `<span>Пока неверно: <span class="ka font-bold">${escapeHtml(assembled)}</span>. Нажми на букву в слове или её пустое место, чтобы поправить.</span>`;
+          fb.classList.remove('hidden');
         }
-        return;
+      } else {
+        if (fb) fb.classList.add('hidden');
+        speakLetter(item.ch);
       }
-      state.lastTileId = item.id;
-      state.lastTileTime = now;
-      speakLetter(item.ch);
-      btn.classList.add('playing', 'border-[#b83227]');
-      setTimeout(() => btn.classList.remove('playing', 'border-[#b83227]'), 420);
+      renderBuilder();
     };
     pool.appendChild(btn);
   });
@@ -1563,23 +1588,33 @@ function initApp() {
   document.getElementById('bldRandBtn').onclick = () => { playChime('tap'); pickBuilderWord(state.bldIndex, true); };
   document.getElementById('bldPoolSelect').onchange = () => { playChime('tap'); pickBuilderWord(0, true); };
   document.getElementById('bldHintBtn').onclick = () => {
+    if (state.bldCompleted) return;
+    if (!state.bldPlacedIds) state.bldPlacedIds = [];
     const target = state.bldOrder[state.bldPlaced.length];
     if (!target) return;
     const item = state.bldPool.find(p => !p.used && p.ch === target);
     if (!item) return;
     item.used = true;
     state.bldPlaced.push(item.ch);
+    state.bldPlacedIds.push(item.id);
     if (state.bldPlaced.length === state.bldOrder.length) {
-      const w = getActiveBuilderWord();
-      state.bldSolved.add(canonicalWordKey(w));
-      persist();
+      const assembled = state.bldPlaced.join('');
+      const targetWord = state.bldOrder.join('');
       const fb = document.getElementById('bldFeedback');
-      const tr = w.translit || transliterateKa(w.ka);
-      const safeKa = escapeHtml(w.ka);
-      fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-3 flex-wrap pop-in';
-      fb.innerHTML = `<span>Собрано с подсказкой: <span class="ka font-bold">${safeKa}</span> (${escapeHtml(tr)})</span><button type="button" class="ka-word-chip" data-ka-word="${safeKa}">🔊 Послушать</button>`;
-      fb.classList.remove('hidden');
-      speakWord(w.ka);
+      if (assembled === targetWord) {
+        state.bldCompleted = true;
+        const w = getActiveBuilderWord();
+        state.bldSolved.add(canonicalWordKey(w));
+        persist();
+        const tr = w.translit || transliterateKa(w.ka);
+        const safeKa = escapeHtml(w.ka);
+        fb.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-3 flex-wrap pop-in';
+        fb.innerHTML = `<span>Собрано с подсказкой: <span class="ka font-bold">${safeKa}</span> (${escapeHtml(tr)})</span><button type="button" class="ka-word-chip" data-ka-word="${safeKa}">🔊 Послушать</button>`;
+        fb.classList.remove('hidden');
+        speakWord(w.ka);
+      } else {
+        speakLetter(item.ch);
+      }
     } else {
       speakLetter(item.ch);
     }
