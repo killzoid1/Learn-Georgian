@@ -358,7 +358,7 @@ function getBuilderPool() {
   return dictSingle.filter(w => [...w.ka].length >= 2 && [...w.ka].length <= 7);
 }
 
-function setupBuilderFromWord(w) {
+function setupBuilderFromWord(w, autoSpeak = false) {
   const chars = [...w.ka];
   state.bldOrder = chars;
   state.bldPlaced = [];
@@ -376,6 +376,7 @@ function setupBuilderFromWord(w) {
   state.bldPool = shuffle(state.bldPool);
   document.getElementById('bldFeedback').classList.add('hidden');
   renderBuilder();
+  if (autoSpeak && w?.ka) speakWord(w.ka, 1);
 }
 
 function loadCustomBuilderWord(ka, ru) {
@@ -392,10 +393,10 @@ function loadCustomBuilderWord(ka, ru) {
   };
   switchMode('trainers');
   switchTab('builder');
-  setupBuilderFromWord(state.customBuilderWord);
+  setupBuilderFromWord(state.customBuilderWord, true);
 }
 
-function pickBuilderWord(idx = state.bldIndex, randomPick = false) {
+function pickBuilderWord(idx = state.bldIndex, randomPick = false, autoSpeak = true) {
   const pool = getBuilderPool();
   if (!pool.length) return;
   state.customBuilderWord = null;
@@ -415,7 +416,7 @@ function pickBuilderWord(idx = state.bldIndex, randomPick = false) {
     hasMp3: hasWordAudio(WORD_DICT[w.ka]),
     translit: w.translit || transliterateKa(w.ka)
   };
-  setupBuilderFromWord(state.currentBuilderWord);
+  setupBuilderFromWord(state.currentBuilderWord, autoSpeak);
 }
 
 function getActiveBuilderWord() {
@@ -454,7 +455,9 @@ function renderBuilder() {
     if (placed && placedInfo) {
       box.className = `pop-in w-14 h-16 sm:w-16 sm:h-[72px] rounded-2xl border-2 flex flex-col items-center justify-center ${catClass(placedInfo.cat)} cursor-pointer`;
       box.title = state.bldCompleted ? `${placed}` : 'Нажми, чтобы вернуть букву';
-      box.innerHTML = `<span class="ka text-2xl sm:text-3xl font-bold leading-none">${escapeHtml(placed)}</span><span class="text-[11px] font-bold mt-1">${escapeHtml(placedInfo.ru)}</span>`;
+      box.innerHTML = showHints
+        ? `<span class="ka text-2xl sm:text-3xl font-bold leading-none">${escapeHtml(placed)}</span><span class="text-[11px] font-bold mt-1">${escapeHtml(placedInfo.ru)}</span>`
+        : `<span class="ka text-2xl sm:text-3xl font-bold leading-none">${escapeHtml(placed)}</span>`;
       box.onclick = () => {
         if (state.bldCompleted) { speakLetter(placed); return; }
         playChime('tap');
