@@ -806,7 +806,7 @@ const arenaState = {
   pairKey: 'all',      // 'all' or e.g. 'კ_ქ'
   mode: 'ear',         // 'ear' | 'word_gap' | 'traps'
   hideHints: false,    // hide Russian sound hints on answer buttons
-  filtersOpen: true,   // collapsible settings strip
+  filtersOpen: typeof window === 'undefined' ? true : window.innerWidth >= 640, // collapsed by default on mobile
   customLetters: new Set(['კ', 'ქ', 'ტ', 'თ', 'პ', 'ფ']),
   streak: 0,
   ok: 0,
@@ -845,8 +845,8 @@ function syncArenaButtons() {
   if (hBtn) {
     hBtn.textContent = arenaState.hideHints ? '🙈 Подсказки: скрыты' : '👁️ Подсказки: вкл';
     hBtn.className = arenaState.hideHints
-      ? 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition shrink-0'
-      : 'px-2.5 py-1 rounded-xl text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition shrink-0';
+      ? 'px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#1f1b18] text-white border border-[#1f1b18] transition'
+      : 'px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold bg-[#f5f1ec] text-[#4f463f] hover:bg-[#ebe4dc] border border-[#e8e1d9] transition';
   }
   const fWrap = document.getElementById('arenaFiltersWrap');
   if (fWrap) fWrap.classList.toggle('hidden', !arenaState.filtersOpen);
@@ -1021,12 +1021,19 @@ function finishArenaRound(isFirstTryOk, feedbackHtml, onAfter) {
   updateStatsUI();
   persist();
   const fb = document.getElementById('arenaFeedback');
+  const nextBtn = document.getElementById('arenaNextBtn');
   if (fb) {
     fb.className = isFirstTryOk
-      ? 'flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-center sm:text-left border bg-emerald-50 border-emerald-200 text-emerald-800 pop-in'
-      : 'flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-center sm:text-left border bg-red-50 border-red-200 text-red-800 pop-in';
+      ? 'flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold leading-snug text-center sm:text-left border bg-emerald-50 border-emerald-200 text-emerald-800 pop-in'
+      : 'flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold leading-snug text-center sm:text-left border bg-red-50 border-red-200 text-red-800 pop-in';
     fb.innerHTML = feedbackHtml;
     fb.classList.remove('hidden');
+  }
+  if (nextBtn) {
+    nextBtn.className = isFirstTryOk
+      ? 'w-full sm:w-auto px-5 py-3 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition shrink-0'
+      : 'w-full sm:w-auto px-5 py-3 sm:py-2 rounded-xl bg-[#b83227] hover:bg-[#9c281f] text-white text-sm font-bold shadow-sm transition shrink-0';
+    nextBtn.textContent = 'Дальше →';
   }
   if (onAfter) onAfter();
 }
@@ -1035,8 +1042,13 @@ function nextArenaQuestion() {
   arenaState.active = true;
   const stage = document.getElementById('arenaStage');
   const fb = document.getElementById('arenaFeedback');
+  const nextBtn = document.getElementById('arenaNextBtn');
   if (!stage) return;
   if (fb) { fb.classList.add('hidden'); fb.innerHTML = ''; }
+  if (nextBtn) {
+    nextBtn.className = 'w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-[#1f1b18] hover:bg-[#38312c] text-white text-xs sm:text-sm font-bold transition shrink-0';
+    nextBtn.textContent = 'Пропустить →';
+  }
   const pool = getArenaLetters();
   if (!pool.length) return;
 
@@ -1062,11 +1074,11 @@ function nextArenaQuestion() {
     stage.innerHTML = `
       <div class="text-[11px] font-bold uppercase tracking-wide text-[#c2410c]">🎧 На слух • звук → буква</div>
       <p class="text-xs sm:text-sm text-[#6b6158]">${escapeHtml(subtitle)}</p>
-      <div class="flex items-center justify-center gap-3">
-        <button id="arPlayBtn" type="button" class="px-5 py-3 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white font-bold text-sm shadow-sm transition">🔊 Послушать</button>
-        <button id="arSlowBtn" type="button" class="px-4 py-3 rounded-2xl bg-[#fdf0ee] border border-[#f5d0cb] text-[#b83227] font-bold text-sm transition">🐢 0.75×</button>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="arPlayBtn" type="button" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white font-bold text-sm shadow-sm transition">🔊 Послушать</button>
+        <button id="arSlowBtn" type="button" class="px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-[#fdf0ee] border border-[#f5d0cb] text-[#b83227] font-bold text-sm transition">🐢 0.75×</button>
       </div>
-      <div id="arOpts" class="grid grid-cols-2 gap-3 w-full ${options.length === 2 ? 'max-w-xs' : 'max-w-md'} pt-1"></div>
+      <div id="arOpts" class="grid grid-cols-2 gap-2.5 sm:gap-3 w-full ${options.length === 2 ? 'max-w-xs' : 'max-w-md'} pt-0.5"></div>
     `;
     document.getElementById('arPlayBtn').onclick = () => speakLetter(target.ch, 1);
     document.getElementById('arSlowBtn').onclick = () => speakLetter(target.ch, 0.75);
@@ -1078,7 +1090,7 @@ function nextArenaQuestion() {
     options.forEach(opt => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'py-5 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-1 transition shadow-sm';
+      btn.className = 'py-3.5 sm:py-5 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-0.5 sm:gap-1 transition shadow-sm';
       btn.innerHTML = `
         <span class="ka text-5xl font-bold leading-none">${escapeHtml(opt.ch)}</span>
         <span class="arena-opt-hint text-xs font-bold text-[#4f463f] ${arenaState.hideHints ? 'hidden' : ''}">${escapeHtml(opt.ru)}</span>
@@ -1142,11 +1154,11 @@ function nextArenaQuestion() {
       <div class="text-[11px] font-bold uppercase tracking-wide text-blue-700">🔤 Буква в слове</div>
       <div class="ka text-4xl sm:text-5xl font-bold tracking-wider">${escapeHtml(masked)}</div>
       <div class="text-xs sm:text-sm text-[#6b6158]">${escapeHtml(chosenWord.ru)}</div>
-      <div class="flex items-center justify-center gap-3">
-        <button id="arPlayBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white font-bold text-sm shadow-sm transition">🔊 Послушать слово</button>
-        <button id="arSlowBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#fdf0ee] border border-[#f5d0cb] text-[#b83227] font-bold text-sm transition">🐢 0.75×</button>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="arPlayBtn" type="button" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-[#b83227] hover:bg-[#9c281f] text-white font-bold text-sm shadow-sm transition">🔊 Послушать слово</button>
+        <button id="arSlowBtn" type="button" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#fdf0ee] border border-[#f5d0cb] text-[#b83227] font-bold text-sm transition">🐢 0.75×</button>
       </div>
-      <div id="arOpts" class="grid grid-cols-2 gap-3 w-full ${options.length === 2 ? 'max-w-xs' : 'max-w-md'} pt-1"></div>
+      <div id="arOpts" class="grid grid-cols-2 gap-2.5 sm:gap-3 w-full ${options.length === 2 ? 'max-w-xs' : 'max-w-md'} pt-0.5"></div>
     `;
     document.getElementById('arPlayBtn').onclick = () => speakWord(chosenWord.ka, 1);
     document.getElementById('arSlowBtn').onclick = () => speakWord(chosenWord.ka, 0.75);
@@ -1158,7 +1170,7 @@ function nextArenaQuestion() {
     options.forEach(opt => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'py-4 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-0.5 transition shadow-sm';
+      btn.className = 'py-3 sm:py-4 px-3 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] flex flex-col items-center gap-0.5 transition shadow-sm';
       btn.innerHTML = `
         <span class="ka text-4xl font-bold leading-none">${escapeHtml(opt.ch)}</span>
         <span class="arena-opt-hint text-xs font-bold text-[#4f463f] ${arenaState.hideHints ? 'hidden' : ''}">${escapeHtml(opt.ru)}</span>
@@ -1197,7 +1209,7 @@ function nextArenaQuestion() {
     <div class="text-[11px] font-bold uppercase tracking-wide text-violet-700">👁 Чтение-ловушки</div>
     <div class="ka text-4xl sm:text-5xl font-bold tracking-wide">${escapeHtml(chosenWord.ka)}</div>
     <p class="text-xs text-[#6b6158]">Выбери точное звучание (осторожно с парами и особыми звуками!)</p>
-    <div id="arOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-lg pt-1"></div>
+    <div id="arOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 w-full max-w-lg pt-0.5"></div>
   `;
   const optsEl = document.getElementById('arOpts');
   let answered = false;
@@ -1205,7 +1217,7 @@ function nextArenaQuestion() {
   options.forEach(opt => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'py-3.5 px-4 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] font-bold text-base transition';
+    btn.className = 'py-2.5 sm:py-3.5 px-4 rounded-2xl border-2 border-[#e8e1d9] bg-white hover:border-[#b83227] font-bold text-base transition';
     btn.textContent = opt;
     btn.onclick = () => {
       if (answered || btn.disabled) return;
